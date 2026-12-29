@@ -1,6 +1,7 @@
 import type { PageConfig } from "next";
 import Head from "next/head";
 import sample from "../checkout.json";
+import Demo from "../demo";
 import Comparison from "../comparison";
 
 export const config: PageConfig = { unstable_runtimeJS: false };
@@ -30,12 +31,13 @@ export default function Home() {
           <div>
             <p>The same {checkout.calls[0].duration} ms query ran {checkout.calls.length} times instead of once.
               Sabi compares OpenTelemetry traces and shows you each call.</p>
-            <a className="action" href={repo + "#quickstart"}>Run the checkout demo <span aria-hidden="true">↗</span></a>
+            <a className="action" href="#demo">Run the checkout demo <span aria-hidden="true">↓</span></a>
           </div>
         </section>
         <Comparison />
         <p className="product">Sabi stores traces, logs and metrics on your laptop or a single server.
           The CLI, server and storage engine ship in one Go binary.</p>
+        <Demo />
       </main>
       <footer>
         <a href={repo + "/blob/" + sample.revision + "/examples/checkout-demo/main.go"}>Demo source</a>
