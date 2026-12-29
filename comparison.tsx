@@ -41,6 +41,29 @@ export default function Comparison() {
           {extra.length} extra calls · +{checkout.duration - reference.duration} ms
         </div>
       </div>
+      <details>
+        <summary>Inspect the {checkout.calls.length} database calls</summary>
+        <p>Each span records one call to <code>SELECT order</code>. The calls ran one after another.</p>
+        <table>
+          <thead><tr><th>Call</th><th>Start</th><th>Duration</th><th>Span ID</th></tr></thead>
+          <tbody>
+            {checkout.calls.map((call, index) => (
+              <tr key={call.id}>
+                <th scope="row">
+                  <button disabled data-span={call.id}>
+                    {index + 1}. SELECT order
+                  </button>
+                </th>
+                <td>{call.start} ms</td>
+                <td>{call.duration} ms</td>
+                <td><code>{call.id}</code></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>In the demo, the app logged this warning on the checkout span <code>{sample.rootId}</code>.</p>
+        <pre>WARN  {sample.warning}</pre>
+      </details>
     </figure>
   );
 }

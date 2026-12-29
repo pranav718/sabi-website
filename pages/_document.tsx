@@ -9,6 +9,7 @@ export default function Document() {
       <body>
         <Main />
         <NextScript />
+        <script defer src="/demo.js" />
       </body>
     </Html>
   );
