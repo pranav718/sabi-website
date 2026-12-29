@@ -1,6 +1,7 @@
 import type { PageConfig } from "next";
 import Head from "next/head";
 import sample from "../checkout.json";
+import Comparison from "../comparison";
 
 export const config: PageConfig = { unstable_runtimeJS: false };
 
@@ -32,6 +33,7 @@ export default function Home() {
             <a className="action" href={repo + "#quickstart"}>Run the checkout demo <span aria-hidden="true">↗</span></a>
           </div>
         </section>
+        <Comparison />
         <p className="product">Sabi stores traces, logs and metrics on your laptop or a single server.
           The CLI, server and storage engine ship in one Go binary.</p>
       </main>
