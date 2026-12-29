@@ -4,6 +4,8 @@ function Commands({ children }: { children: string }) {
   return (
     <div className="commands">
       <pre tabIndex={0}>{children}</pre>
+      <button hidden>Copy</button>
+      <span role="status" />
     </div>
   );
 }

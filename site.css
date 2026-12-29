@@ -183,8 +183,26 @@ pre { padding: 20px; white-space: pre-wrap; overflow-wrap: anywhere; margin-bott
 h2 { font-size: clamp(34px, 3.3vw, 46px); text-wrap: balance; }
 .guide > div { min-width: 0; }
 .guide p { max-width: 64ch; }
-.commands { margin: 20px 0 32px; }
-.commands pre { white-space: pre; margin: 0; }
+.commands { position: relative; margin: 20px 0 32px; }
+.commands pre { white-space: pre; padding-top: 48px; margin: 0; }
+.commands button {
+  position: absolute;
+  right: 6px;
+  top: 2px;
+  padding: 0 14px;
+  min-height: 44px;
+  font-size: 15px;
+  color: white;
+}
+.commands button:hover { text-decoration: underline; }
+.commands button:focus-visible { outline-color: white; outline-offset: -4px; }
+.commands span {
+  position: absolute;
+  top: 13px;
+  left: 20px;
+  color: white;
+  font-size: 15px;
+}
 samp { font-size: 16px; color: var(--rust); }
 @media (max-width: 900px) {
   .guide { display: block; padding: 36px 0; }
