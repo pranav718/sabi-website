@@ -1,5 +1,5 @@
 export const repo = "https://github.com/pranav718/sabi";
-const benchmarks = repo + "/blob/main/docs/benchmarks.md";
+const benchmarks = "/benchmarks/";
 
 export function Commands({ children }: { children: string }) {
   return (
@@ -11,14 +11,14 @@ export function Commands({ children }: { children: string }) {
   );
 }
 
-export function Header({ current }: { current?: "storage" }) {
+export function Header({ current }: { current?: "storage" | "benchmarks" }) {
   return (
     <header>
       <a className="brand" href="/">Sabi</a>
       <nav>
         <a href="/storage/" aria-current={current === "storage" ? "page" : undefined}>Storage</a>
         <a href={repo + "#quickstart"}>Docs</a>
-        <a className="benchmarks" href={benchmarks}>Benchmarks</a>
+        <a className="benchmarks" href={benchmarks} aria-current={current === "benchmarks" ? "page" : undefined}>Benchmarks</a>
         <a href={repo}>GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
