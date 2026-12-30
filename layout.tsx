@@ -11,13 +11,13 @@ export function Commands({ children }: { children: string }) {
   );
 }
 
-export function Header({ current }: { current?: "storage" | "benchmarks" }) {
+export function Header({ current }: { current?: "storage" | "benchmarks" | "docs" }) {
   return (
     <header>
       <a className="brand" href="/">Sabi</a>
       <nav>
         <a href="/storage/" aria-current={current === "storage" ? "page" : undefined}>Storage</a>
-        <a href={repo + "#quickstart"}>Docs</a>
+        <a href="/docs/" aria-current={current === "docs" ? "page" : undefined}>Docs</a>
         <a className="benchmarks" href={benchmarks} aria-current={current === "benchmarks" ? "page" : undefined}>Benchmarks</a>
         <a href={repo}>GitHub <span aria-hidden="true">↗</span></a>
       </nav>
