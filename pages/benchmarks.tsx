@@ -25,7 +25,7 @@ export default function Benchmarks() {
         <meta name="description" content="Five local OTLP over HTTP runs with batched WAL sync. Compare ingestion and final flush times and download the raw reports." />
       </Head>
       <Header current="benchmarks" />
-      <main>
+      <main id="content">
         <section className="intro">
           <h1>Replaying <em>{formatInt(run1.workload.spans)}</em> spans over HTTP</h1>
           <div>

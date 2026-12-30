@@ -13,7 +13,7 @@ export default function Storage() {
         <meta name="description" content="Follow a checkout trace through Sabi’s write-ahead log, memory and local segments. Learn when you can query it and how to read an archive." />
       </Head>
       <Header current="storage" />
-      <main>
+      <main id="content">
         <section className="intro">
           <h1>How Sabi stores a <em>trace</em></h1>
           <div>

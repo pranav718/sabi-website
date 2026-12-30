@@ -14,6 +14,7 @@ export function Commands({ children }: { children: string }) {
 export function Header({ current }: { current?: "storage" | "benchmarks" | "docs" }) {
   return (
     <header>
+      <a className="skip" href="#content">Skip to content</a>
       <a className="brand" href="/">Sabi</a>
       <nav>
         <a href="/storage/" aria-current={current === "storage" ? "page" : undefined}>Storage</a>

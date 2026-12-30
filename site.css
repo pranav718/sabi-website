@@ -24,12 +24,15 @@ header, nav, footer, .brand, figcaption, .action {
   gap: 2rem;
 }
 header, figcaption, .action { justify-content: space-between; }
-header, footer { padding: 24px 0; font-size: 16px; font-weight: 500; }
+header, footer { padding: 19px 0; font-size: 16px; font-weight: 500; }
 header { border-bottom: 1px solid var(--rule); }
 header a, .action { text-decoration: none; }
+header a, footer a { display: inline-flex; align-items: center; min-height: 44px; gap: 4px; }
+.skip { position: absolute; top: 8px; transform: translateY(-150%); }
+.skip:focus { transform: none; background: var(--paper); padding: 0 12px; z-index: 1; }
 .brand { gap: 10px; font: 500 34px/1 var(--serif); letter-spacing: -.06em; }
 .brand::before { content: ""; width: 32px; height: 32px; background: url("/icon.svg"); }
-footer { border-top: 1px solid var(--rule); color: var(--muted); }
+footer { border-top: 1px solid var(--rule); color: var(--muted); flex-wrap: wrap; }
 
 .intro {
   display: grid;
@@ -150,7 +153,7 @@ pre { padding: 20px; white-space: pre-wrap; overflow-wrap: anywhere; margin-bott
   .bracket { font-size: 16px; margin-top: 0; }
   figcaption { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 15px; }
   nav, header, footer { gap: 18px; }
-  header { padding: 17px 0; }
+  header { padding: 9px 0; }
   .brand { font-size: 28px; }
   .brand::before { width: 26px; height: 26px; }
   .product { padding: 32px 0; font-size: 18px; }
@@ -161,6 +164,8 @@ pre { padding: 20px; white-space: pre-wrap; overflow-wrap: anywhere; margin-bott
   .benchmarks { display: none; }
   .timeline { padding-bottom: 24px; }
   header, footer { font-size: 15px; }
+  header { flex-wrap: wrap; gap: 12px; }
+  nav { gap: 14px; }
   table, tbody { display: block; }
   thead { position: absolute; clip-path: inset(50%); }
   tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--rule); padding: 0 4px 10px; }
@@ -185,6 +190,7 @@ h2 { font-size: clamp(34px, 3.3vw, 46px); text-wrap: balance; }
 .guide p { max-width: 64ch; }
 .commands { position: relative; margin: 20px 0 32px; }
 .commands pre { white-space: pre; padding-top: 48px; margin: 0; }
+@media (scripting: none) { .commands pre { padding-top: 20px; } }
 .commands button {
   position: absolute;
   right: 6px;
@@ -214,7 +220,6 @@ nav a[aria-current="page"] {
   text-decoration: underline 2px var(--teal);
   text-underline-offset: 6px;
 }
-footer { flex-wrap: wrap; }
 .guide p + p { margin-top: 16px; }
 .guide details { margin-top: 24px; }
 .guide summary { display: flex; align-items: baseline; }
@@ -264,8 +269,6 @@ footer { flex-wrap: wrap; }
   .read-paths div { grid-template-columns: 1fr; gap: 4px; }
 }
 @media (max-width: 600px) {
-  header { flex-wrap: wrap; gap: 12px; }
-  nav { gap: 14px; }
   .write-path li { padding-left: 84px; }
   .write-path strong { font-size: 17px; }
   .write-path svg { width: 70px; }

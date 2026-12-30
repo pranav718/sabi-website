@@ -12,7 +12,7 @@ export default function Docs() {
         <meta name="description" content="Build Sabi from source, send OpenTelemetry traces, logs and metrics over OTLP, verify the server and query with the CLI, JSON API or live tail." />
       </Head>
       <Header current="docs" />
-      <main>
+      <main id="content">
         <section className="intro">
           <h1>Send your first <em>trace</em></h1>
           <div>

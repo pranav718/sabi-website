@@ -17,7 +17,7 @@ export default function Home() {
         <meta name="description" content="Compare checkout traces, inspect database calls and catch the same regression in CI with Sabi." />
       </Head>
       <Header />
-      <main>
+      <main id="content">
         <section className="intro">
           <h1>Why did checkout take <em>{checkout.duration - reference.duration} ms</em> longer?</h1>
           <div>
