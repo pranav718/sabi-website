@@ -3,11 +3,10 @@ import Head from "next/head";
 import sample from "../checkout.json";
 import Demo from "../demo";
 import Comparison from "../comparison";
+import { Footer, Header } from "../layout";
 
 export const config: PageConfig = { unstable_runtimeJS: false };
 
-const repo = "https://github.com/pranav718/sabi";
-const benchmarks = repo + "/blob/main/docs/benchmarks.md";
 const { checkout, reference } = sample;
 
 export default function Home() {
@@ -17,14 +16,7 @@ export default function Home() {
         <title>Sabi | OpenTelemetry on a single machine</title>
         <meta name="description" content="Compare checkout traces, inspect database calls and catch the same regression in CI with Sabi." />
       </Head>
-      <header>
-        <a className="brand" href="/">Sabi</a>
-        <nav>
-          <a href={repo + "#quickstart"}>Docs</a>
-          <a className="benchmarks" href={benchmarks}>Benchmarks</a>
-          <a href={repo}>GitHub <span aria-hidden="true">↗</span></a>
-        </nav>
-      </header>
+      <Header />
       <main>
         <section className="intro">
           <h1>Why did checkout take <em>{checkout.duration - reference.duration} ms</em> longer?</h1>
@@ -39,11 +31,7 @@ export default function Home() {
           The CLI, server and storage engine ship in one Go binary.</p>
         <Demo />
       </main>
-      <footer>
-        <a href={repo + "/blob/" + sample.revision + "/examples/checkout-demo/main.go"}>Demo source</a>
-        <a href={benchmarks}>Benchmarks</a>
-        <a href={repo + "#limits"}>Limits</a>
-      </footer>
+      <Footer demoRevision={sample.revision} />
     </>
   );
 }
