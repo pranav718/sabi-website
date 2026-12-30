@@ -28,7 +28,8 @@ export default function Home() {
         </section>
         <Comparison />
         <p className="product">Sabi stores traces, logs and metrics on your laptop or a single server.
-          The CLI, server and storage engine ship in one Go binary.</p>
+          The CLI, server and storage engine ship in one Go binary.{" "}
+          <a href="/storage/">See how Sabi stores a trace</a>.</p>
         <Demo />
       </main>
       <Footer demoRevision={sample.revision} />

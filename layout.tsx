@@ -11,11 +11,12 @@ export function Commands({ children }: { children: string }) {
   );
 }
 
-export function Header() {
+export function Header({ current }: { current?: "storage" }) {
   return (
     <header>
       <a className="brand" href="/">Sabi</a>
       <nav>
+        <a href="/storage/" aria-current={current === "storage" ? "page" : undefined}>Storage</a>
         <a href={repo + "#quickstart"}>Docs</a>
         <a className="benchmarks" href={benchmarks}>Benchmarks</a>
         <a href={repo}>GitHub <span aria-hidden="true">↗</span></a>
@@ -24,10 +25,12 @@ export function Header() {
   );
 }
 
-export function Footer({ demoRevision }: { demoRevision: string }) {
+export function Footer({ demoRevision }: { demoRevision?: string }) {
   return (
     <footer>
-      <a href={repo + "/blob/" + demoRevision + "/examples/checkout-demo/main.go"}>Demo source</a>
+      {demoRevision
+        ? <a href={repo + "/blob/" + demoRevision + "/examples/checkout-demo/main.go"}>Demo source</a>
+        : <a href="/">Checkout demo</a>}
       <a href={benchmarks}>Benchmarks</a>
       <a href={repo + "#limits"}>Limits</a>
     </footer>

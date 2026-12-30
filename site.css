@@ -209,3 +209,65 @@ samp { font-size: 16px; color: var(--rust); }
   h2 { margin-bottom: 24px; }
   pre { font-size: 14px; padding-inline: 14px; }
 }
+
+nav a[aria-current="page"] {
+  text-decoration: underline 2px var(--teal);
+  text-underline-offset: 6px;
+}
+footer { flex-wrap: wrap; }
+.guide p + p { margin-top: 16px; }
+.guide details { margin-top: 24px; }
+.guide summary { display: flex; align-items: baseline; }
+.guide summary::before { flex-shrink: 0; }
+.intro:has(+ .storage) h1 { text-wrap: balance; }
+.guide code { overflow-wrap: anywhere; }
+.write-path {
+  list-style: none;
+  margin: 0;
+  padding: 22px 0 42px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4%;
+}
+.write-path li { position: relative; font-size: 16px; color: var(--muted); }
+.write-path strong { display: block; margin-bottom: 6px; font-size: 18px; color: var(--ink); }
+.write-path svg { display: block; width: 96px; fill: var(--teal); margin-bottom: 16px; }
+.write-path li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 108px;
+  right: 0;
+  height: 7px;
+  background: var(--teal);
+  clip-path: polygon(0 40%, calc(100% - 8px) 40%, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, calc(100% - 8px) 60%, 0 60%);
+}
+.write-path li:nth-last-child(2)::after { background: var(--rust); }
+.read-paths { margin: 0; border-top: 1px solid var(--rule); padding-block: 16px; }
+.read-paths div { display: grid; grid-template-columns: 20.8% 1fr; padding: 6px 0; }
+.read-paths dt { color: var(--teal); font-weight: 600; }
+.read-paths div + div dt { color: var(--rust); }
+.read-paths dd { margin: 0; }
+.storage { border-bottom: none; }
+@media (max-width: 1020px) {
+  .write-path { display: block; padding: 8px 0 24px; }
+  .write-path li { padding-left: 110px; min-height: 64px; }
+  .write-path li + li { margin-top: 28px; }
+  .write-path svg { position: absolute; top: 6px; left: 0; width: 80px; }
+  .write-path li:not(:last-child)::after {
+    transform-origin: left center;
+    transform: rotate(90deg);
+    left: 34px;
+    top: 54px;
+    width: 26px;
+  }
+  .read-paths div { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 600px) {
+  header { flex-wrap: wrap; gap: 12px; }
+  nav { gap: 14px; }
+  .write-path li { padding-left: 84px; }
+  .write-path strong { font-size: 17px; }
+  .write-path svg { width: 70px; }
+  .read-paths { font-size: 16px; }
+}
