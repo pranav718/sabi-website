@@ -69,6 +69,35 @@ export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`}</Commands>
               authentication, TLS and deployment options.</p>
           </div>
         </section>
+        <section className="guide" id="query">
+          <h2>Count spans by service</h2>
+          <div>
+            <p>In the third terminal, run this SabiQL query. A single request can produce
+              several spans, so the count can exceed the number of requests.</p>
+            <Commands>{`./bin/sabi query \\
+  '| count() by service' --since 15m`}</Commands>
+            <p>For a JSON response, send the query to the HTTP API with curl.
+              This example omits the 15-minute filter.</p>
+            <Commands>{`curl -fsSG http://127.0.0.1:8080/api/search \\
+  --data-urlencode 'q=| count() by service'`}</Commands>
+            <p>The response lists each service under <code>groups</code>.
+              The <code>matched</code> field counts spans across all groups.
+              See the <a href={repo + "#queries"}>query examples</a> to filter by duration or join logs.</p>
+          </div>
+        </section>
+        <section className="guide" id="tail">
+          <h2>Watch the next span</h2>
+          <div>
+            <p>Start a live tail in the third terminal, then send another request to your app.
+              This command prints the next span as JSON and exits. Press Ctrl+C to stop waiting.</p>
+            <Commands>{`./bin/sabi tail --json -n 1`}</Commands>
+            <p>For an interactive view, run <code>./bin/sabi tail -i</code>. Press{" "}
+              <kbd>/</kbd> to filter, <kbd>Enter</kbd> to open a trace and <kbd>q</kbd> to quit.</p>
+            <p>To give a coding agent read-only access, connect the{" "}
+              <a href={repo + "#mcp"}>Sabi MCP server</a>. It can search spans and explain
+              a trace using the data in your running server.</p>
+          </div>
+        </section>
       </main>
       <Footer />
     </>
