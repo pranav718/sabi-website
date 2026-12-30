@@ -1,6 +1,6 @@
 import type { PageConfig } from "next";
 import Head from "next/head";
-import { Header, Footer, repo } from "../layout";
+import { Header, Footer, Commands, repo } from "../layout";
 import run1 from "../public/reports/run-1.json";
 import run2 from "../public/reports/run-2.json";
 import run3 from "../public/reports/run-3.json";
@@ -32,6 +32,7 @@ export default function Benchmarks() {
             <p>Across five runs on an {run1.cpu_model}, Sabi accepted {formatInt(rates[0])} to{" "}
               {formatInt(rates[rates.length - 1])} spans per second.
               The median was <strong>{formatInt(median)} spans/s</strong>.</p>
+            <a className="action" href="#reproduce">Run the benchmark <span aria-hidden="true">↓</span></a>
           </div>
         </section>
         <figure className="replay">
@@ -75,6 +76,34 @@ export default function Benchmarks() {
               8 GB of memory, macOS 26.6.2 and Go {run1.go.slice(2)}.
               See the <a href={repo + "/blob/" + run1.revision + "/internal/bench/REPLAY.md"}>replay method</a> at{" "}
               <code>{run1.revision.slice(0, 7)}</code>.</p>
+          </div>
+        </section>
+        <section className="guide" id="reproduce">
+          <h2>Repeat the five runs</h2>
+          <div>
+            <p>Use Git and Go {run1.go.slice(2)} on macOS or Linux. Run this in a new directory.
+              The benchmark starts its own receiver and creates a fresh store for each run.</p>
+            <Commands>{`(
+  set -e
+  git clone ${repo}
+  cd sabi
+  git checkout --detach \\
+    ${run1.revision}
+  CGO_ENABLED=0 go build -buildvcs=true \\
+    -o ../bench-replay ./cmd/bench-replay
+  cd ..
+  for i in 1 2 3 4 5; do
+    ./bench-replay -profile small \\
+      -protocol http -sync batch \\
+      > "run-$i.json"
+  done
+)`}</Commands>
+            <p>Open <code>run-1.json</code> through <code>run-5.json</code>. Check that{" "}
+              <code>failures</code> is empty and <code>valid</code> is true. Each run should
+              report {formatInt(run1.workload.spans)} accepted spans, zero rejections and
+              the same number of verified spans after the store reopens.</p>
+            <p>To check the rate, divide <code>accepted</code> by <code>ingest_ns</code> and
+              multiply by one billion. Sort the five rates and take the middle value.</p>
           </div>
         </section>
       </main>
