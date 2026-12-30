@@ -1,0 +1,181 @@
+{
+  "revision": "ccab164e606ea48ca856c67e602c60c0ae79f06b",
+  "dirty": false,
+  "go": "go1.27.4",
+  "os": "darwin",
+  "arch": "arm64",
+  "cpu_model": "Apple M2",
+  "logical_cpus": 8,
+  "gomaxprocs": 8,
+  "go_memory_limit_bytes": 9223372036854775807,
+  "flags": [
+    "-profile",
+    "small",
+    "-protocol",
+    "http",
+    "-sync",
+    "batch"
+  ],
+  "profile": "small",
+  "seed": 718,
+  "batch_size": 1000,
+  "workload": {
+    "spans": 100000,
+    "start_unix_ns": 1700000000000000000
+  },
+  "flush_bytes": 16777216,
+  "batch_sync_interval_ns": 10000000,
+  "maintenance_interval_ns": 100000000,
+  "started_utc": "2026-12-30T13:16:08.639433Z",
+  "duration_ns": 353693583,
+  "runs": [
+    {
+      "protocol": "http",
+      "wal_sync": "batch",
+      "startup_ns": 4812833,
+      "idle_heap_bytes": 695864,
+      "ingest_ns": 144071875,
+      "flush_ns": 56742625,
+      "attempted": 100000,
+      "accepted": 100000,
+      "rejected": 0,
+      "otlp_protobuf_bytes": 7678800,
+      "compactions_during_ingest": 0,
+      "wal_syncs": 15,
+      "elapsed_ns": 291881292,
+      "verified_spans": 100000,
+      "spans_per_second": 694097.9979610872,
+      "indexed_segment_bytes": 1243230,
+      "total_file_bytes": 13471269,
+      "otlp_bytes_per_segment_byte": 6.1764918800222,
+      "queries": [
+        {
+          "query": "| count()",
+          "latency_ns": 14459,
+          "allocations": 14,
+          "allocated_bytes": 896,
+          "matched": 100000,
+          "expected": 100000
+        },
+        {
+          "query": "| count()",
+          "latency_ns": 3875,
+          "allocations": 14,
+          "allocated_bytes": 896,
+          "matched": 100000,
+          "expected": 100000
+        },
+        {
+          "query": "| count()",
+          "latency_ns": 2333,
+          "allocations": 14,
+          "allocated_bytes": 896,
+          "matched": 100000,
+          "expected": 100000
+        },
+        {
+          "query": "status=error | count()",
+          "latency_ns": 603375,
+          "allocations": 574,
+          "allocated_bytes": 1917192,
+          "matched": 250,
+          "expected": 250
+        },
+        {
+          "query": "status=error | count()",
+          "latency_ns": 6167,
+          "allocations": 33,
+          "allocated_bytes": 2048,
+          "matched": 250,
+          "expected": 250
+        },
+        {
+          "query": "status=error | count()",
+          "latency_ns": 2667,
+          "allocations": 33,
+          "allocated_bytes": 2048,
+          "matched": 250,
+          "expected": 250
+        },
+        {
+          "query": "trace_id=d43eea387a7d849500000000000030d5",
+          "latency_ns": 233667,
+          "allocations": 72,
+          "allocated_bytes": 200832,
+          "matched": 4,
+          "expected": 4
+        },
+        {
+          "query": "trace_id=d43eea387a7d849500000000000030d5",
+          "latency_ns": 199083,
+          "allocations": 58,
+          "allocated_bytes": 61096,
+          "matched": 4,
+          "expected": 4
+        },
+        {
+          "query": "trace_id=d43eea387a7d849500000000000030d5",
+          "latency_ns": 193166,
+          "allocations": 49,
+          "allocated_bytes": 2808,
+          "matched": 4,
+          "expected": 4
+        }
+      ],
+      "valid": true
+    }
+  ],
+  "cold_reads": [
+    {
+      "backend": "local",
+      "skipped": false,
+      "segment_bytes": 224124,
+      "trace_id": "5ab1c01d000000000000000000000042",
+      "fresh": {
+        "requests": 5,
+        "bytes": 121367,
+        "duration_ns": 418458,
+        "spans": 8,
+        "expected_spans": 8,
+        "correct": true
+      },
+      "warm": {
+        "requests": 2,
+        "bytes": 38178,
+        "duration_ns": 220875,
+        "spans": 8,
+        "expected_spans": 8,
+        "correct": true
+      }
+    },
+    {
+      "backend": "local-latency",
+      "skipped": false,
+      "simulated_latency_ns": 5000000,
+      "segment_bytes": 224124,
+      "trace_id": "5ab1c01d000000000000000000000042",
+      "fresh": {
+        "requests": 5,
+        "bytes": 121367,
+        "duration_ns": 28837666,
+        "spans": 8,
+        "expected_spans": 8,
+        "correct": true
+      },
+      "warm": {
+        "requests": 2,
+        "bytes": 38178,
+        "duration_ns": 11670250,
+        "spans": 8,
+        "expected_spans": 8,
+        "correct": true
+      }
+    },
+    {
+      "backend": "s3",
+      "skipped": true,
+      "skip_reason": "S3 backend not configured (SABI_BENCH_COLD_S3_BUCKET unset)"
+    }
+  ],
+  "failures": []
+}
