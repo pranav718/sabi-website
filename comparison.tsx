@@ -1,11 +1,13 @@
-import sample from "./checkout.json";
+import type { Sample } from "./checkout";
 
-const { checkout, reference } = sample;
-const extra = checkout.calls.slice(reference.calls.length);
-const last = extra[extra.length - 1];
-const percent = (ms: number) => (100 * ms / checkout.duration) + "%";
+export default function Comparison({ sample }: { sample: Sample }) {
+  const { checkout, reference } = sample;
+  const retry = "retry" in sample ? sample.retry : null;
+  const baselineCall = reference.calls[0];
+  const sharedEnd = baselineCall.start + baselineCall.duration;
+  const difference = checkout.duration - reference.duration;
+  const percent = (ms: number) => (100 * ms / checkout.duration) + "%";
 
-export default function Comparison() {
   return (
     <figure className="comparison">
       <figcaption>
@@ -16,11 +18,17 @@ export default function Comparison() {
         <a className="action" href="#demo">Run the demo <span aria-hidden="true">↓</span></a>
       </figcaption>
       <div className="timeline">
+        <div className="playback" hidden>
+          <button type="button">Replay</button>
+          <input type="range" min="0" max={checkout.duration} defaultValue={checkout.duration}
+            aria-label="Elapsed checkout time" />
+          <span aria-hidden="true">{checkout.duration} ms</span>
+        </div>
         <div className="ticks" aria-hidden="true">
           {[0, 1, 2, 3, 4].map(i => <span key={i}>{i * checkout.duration / 4} ms</span>)}
         </div>
         {[reference, checkout].map(trace => (
-          <div className="request" key={trace.duration}>
+          <div className="request" key={trace.duration} data-duration={trace.duration}>
             <div className="label">
               <strong>{trace === reference ? "Baseline" : "Regression"}</strong>
               <span>{trace.calls.length} {trace.calls.length === 1 ? "call" : "calls"}</span>
@@ -29,40 +37,52 @@ export default function Comparison() {
             <div className="plot" aria-hidden={trace === reference || undefined}>
               <div className="root" style={{ width: percent(trace.duration) }} />
               {trace.calls.map((call, index) => (
-                <div key={call.id} className="call"
+                <div key={call.id} data-start={call.start} data-end={call.start + call.duration}
+                  className={trace === checkout && retry ? "call slow" : "call"}
                   style={{ left: percent(call.start), width: percent(call.duration) }}>
-                  <span aria-hidden="true">{index + 1}</span>
-                  {trace === checkout && (
+                  {!retry && <span aria-hidden="true">{index + 1}</span>}
+                  {trace === checkout && !retry && (
                     <input type="radio" name="query" hidden value={call.id}
                       aria-label={`Call ${index + 1}, SELECT order, ${call.start} to ${call.start + call.duration} ms`} />
                   )}
                 </div>
               ))}
+              {retry && trace === checkout && (
+                <span className="retry" aria-hidden="true" style={{ left: percent(retry.time) }} />
+              )}
             </div>
           </div>
         ))}
         <div className="bracket" style={{
-          marginLeft: percent(extra[0].start),
-          width: percent(last.start + last.duration - extra[0].start),
+          marginLeft: percent(sharedEnd),
+          width: percent(difference),
         }}>
-          {extra.length} extra calls · +{checkout.duration - reference.duration} ms
+          {retry ? "Longer query" : `${checkout.calls.length - reference.calls.length} extra calls`} · +{difference} ms
         </div>
       </div>
       <details>
         <summary>
-          Inspect all {checkout.calls.length} calls
-          <span role="status">SELECT order · {checkout.calls[0].duration} ms each</span>
+          {retry ? "Inspect the retry" : `Inspect all ${checkout.calls.length} calls`}
+          <span role="status">{retry
+            ? `Retry at ${retry.time} ms`
+            : `SELECT order · ${checkout.calls[0].duration} ms each`}</span>
         </summary>
-        <p>Each span records one call to <code>SELECT order</code>. The calls ran one after another.</p>
+        {retry
+          ? <p>The CLI shows a retry {retry.time - checkout.calls[0].start} ms into the database call.
+              The call began {checkout.calls[0].start} ms after checkout started, so the event falls at {retry.time} ms.
+              The event gives the reason, but it doesn’t say how long the app waited.</p>
+          : <p>Each span records one call to <code>SELECT order</code>. The calls ran one after another.</p>}
         <table>
           <thead><tr><th>Call</th><th>Start</th><th>Duration</th><th>Span ID</th></tr></thead>
           <tbody>
             {checkout.calls.map((call, index) => (
               <tr key={call.id}>
                 <th scope="row">
-                  <button disabled data-span={call.id}>
-                    {index + 1}. SELECT order
-                  </button>
+                  {retry ? "SELECT order" : (
+                    <button disabled data-span={call.id}>
+                      {index + 1}. SELECT order
+                    </button>
+                  )}
                 </th>
                 <td>{call.start} ms</td>
                 <td>{call.duration} ms</td>
@@ -71,8 +91,14 @@ export default function Comparison() {
             ))}
           </tbody>
         </table>
-        <p>In the demo, the app logged this warning on the checkout span <code>{sample.rootId}</code>.</p>
-        <pre>WARN  {sample.warning}</pre>
+        {"retry" in sample ? (
+          <pre>{`retry.attempt = ${sample.retry.attempt}\nretry.reason = ${sample.retry.reason}`}</pre>
+        ) : (
+          <>
+            <p>In the demo, the app logged this warning on the checkout span <code>{sample.rootId}</code>.</p>
+            <pre>WARN  {sample.warning}</pre>
+          </>
+        )}
       </details>
     </figure>
   );

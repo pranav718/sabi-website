@@ -178,9 +178,14 @@ pre { padding: 20px; white-space: pre-wrap; overflow-wrap: anywhere; margin-bott
 
 @media (max-height: 760px) and (min-width: 801px) {
   .intro { padding: 40px 0; }
-  .lead { padding: 28px 0; }
+  header { padding-block: 10px; }
+  .lead:has(.cases) { padding-block: 6px 22px; }
+  .lead .cases { margin-bottom: 12px; }
+  .lead p { margin-top: 10px; }
+  .comparison figcaption { padding-block: 10px; }
+  .comparison summary { padding-block: 12px; }
   .request { padding-block: 16px; }
-  .timeline { padding-block: 4px 22px; }
+  .timeline { padding-block: 0 18px; }
 }
 
 @media (max-width: 970px) {
@@ -386,4 +391,110 @@ nav a[aria-current="page"] {
   .bench-track { height: 18px; padding: 0; }
   .bench-run strong { grid-column: 2; grid-row: 1; font-size: 16px; }
   .timings { margin-top: 6px; display: flex; justify-content: space-between; font-size: 15px; }
+}
+
+.cases { display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; }
+.cases a {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.cases a[aria-current], .cases a:hover { color: var(--ink); border-color: currentColor; text-decoration: none; }
+.cases a::before { content: ""; width: 24px; height: 10px; background: currentColor; }
+.cases a:first-child::before { background: repeating-linear-gradient(to right, currentColor 0 4px, transparent 4px 6px); }
+.cases a[aria-current]::before { color: var(--rust); }
+.lead:has(.cases) { padding-top: 16px; }
+.call.slow { background: var(--rust); }
+.retry {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--paper);
+}
+.retry::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--ink);
+  border: 2px solid var(--paper);
+  transform: translate(-6px, -5px) rotate(45deg);
+}
+@media (max-width: 600px) {
+  .cases { gap: 20px; }
+  .cases a { font-size: 15px; gap: 6px; }
+  .lead:has(.cases) { padding-top: 6px; }
+}
+
+.playback:not([hidden]) {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 44px;
+}
+.playback button { width: fit-content; min-height: 44px; padding: 0 8px 0 0; font-size: 16px; font-weight: 550; }
+.playback button::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  margin-right: 10px;
+}
+.playback button.playing::before {
+  clip-path: none;
+  background: linear-gradient(to right, currentColor 35%, transparent 35% 65%, currentColor 65%);
+}
+.playback input {
+  grid-column: 2;
+  width: calc(100% + 16px);
+  min-width: 0;
+  height: 44px;
+  margin: 0 -8px;
+  cursor: pointer;
+  appearance: none;
+  background: linear-gradient(var(--muted), var(--muted)) center / calc(100% - 16px) 1px no-repeat;
+  accent-color: var(--teal);
+}
+.playback input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--teal);
+  border-radius: 50%;
+}
+.playback input::-moz-range-thumb { background: var(--teal); border: 0; }
+.playback span { text-align: right; font-size: 16px; font-weight: 500; color: var(--teal); }
+.running .plot::after {
+  content: "";
+  position: absolute;
+  left: var(--elapsed);
+  top: -9px;
+  width: 12px;
+  height: 8px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.call.active:not(:has(:focus-visible)) { outline: 2px solid var(--ink); outline-offset: 1px; }
+.running .root { background: linear-gradient(to right, var(--teal) var(--progress), var(--track) var(--progress)); }
+@media (max-width: 800px) {
+  .playback:not([hidden]) { grid-template-columns: 90px 1fr 70px; }
+  .playback:has(button[hidden]) { grid-template-columns: 0 1fr 70px; }
+}
+@media (forced-colors: active) {
+  .playback input { appearance: auto; }
+  .root, .call, .retry { border: 1px solid CanvasText; }
+  .call:has(:checked) { outline: 2px solid Highlight; }
 }

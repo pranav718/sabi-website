@@ -1,7 +1,7 @@
 import sample from "./checkout.json";
 import { Commands } from "./layout";
 
-export default function Demo() {
+export default function Demo({ single }: { single: boolean }) {
   return (
     <>
       <section id="demo" className="guide">
@@ -21,12 +21,18 @@ CGO_ENABLED=0 go build -o ./bin/ \\
           <Commands>{`export PATH="$PWD/bin:$PATH"
 checkout-demo --otlp-http \\
   http://127.0.0.1:4318`}</Commands>
-          <p>Run the first <code>sabi explain</code> command the demo prints.
-            It contains a fresh trace ID. Look for the jump in the call count
-            on the <code>db / SELECT order</code> row.</p>
+          {single ? (
+            <p>Run the second <code>sabi explain</code> command. The call count stays at one.
+              Run the <code>sabi trace</code> command for the same ID to find the retry.
+              To check for extra calls in CI, switch to the <a href="/#ci">repeated queries example</a>.</p>
+          ) : (
+            <p>Run the first <code>sabi explain</code> command the demo prints.
+              It contains a fresh trace ID. Look for the jump in the call count
+              on the <code>db / SELECT order</code> row.</p>
+          )}
         </div>
       </section>
-      <section className="guide">
+      {!single && <section className="guide" id="ci">
         <h2>Catch extra calls in CI</h2>
         <div>
           <p>In the second terminal, capture both versions of checkout.
@@ -47,7 +53,7 @@ sabi run --out bin/after.json \\
   --fail-on extra-calls`}</Commands>
           <samp>{sample.check}</samp>
         </div>
-      </section>
+      </section>}
     </>
   );
 }
