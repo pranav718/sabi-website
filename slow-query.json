@@ -1,0 +1,15 @@
+{
+  "revision": "ccab164",
+  "samples": 9,
+  "windowMinutes": 15,
+  "reference": {
+    "duration": 29,
+    "calls": [{ "id": "3122b2cfc5953d7f", "start": 10, "duration": 9 }]
+  },
+  "checkout": {
+    "duration": 250,
+    "calls": [{ "id": "7887a301dfeb17d4", "start": 10, "duration": 230 }]
+  },
+  "rootId": "25f35c140b456f2c",
+  "retry": { "time": 125, "attempt": 1, "reason": "connection_pool_wait" }
+}

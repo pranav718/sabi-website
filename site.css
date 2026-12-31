@@ -387,3 +387,45 @@ nav a[aria-current="page"] {
   .bench-run strong { grid-column: 2; grid-row: 1; font-size: 16px; }
   .timings { margin-top: 6px; display: flex; justify-content: space-between; font-size: 15px; }
 }
+
+.cases { display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; }
+.cases a {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.cases a[aria-current], .cases a:hover { color: var(--ink); border-color: currentColor; text-decoration: none; }
+.cases a::before { content: ""; width: 24px; height: 10px; background: currentColor; }
+.cases a:first-child::before { background: repeating-linear-gradient(to right, currentColor 0 4px, transparent 4px 6px); }
+.cases a[aria-current]::before { color: var(--rust); }
+.lead:has(.cases) { padding-top: 16px; }
+.call.slow { background: var(--rust); }
+.retry {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--paper);
+}
+.retry::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--ink);
+  border: 2px solid var(--paper);
+  transform: translate(-6px, -5px) rotate(45deg);
+}
+@media (max-width: 600px) {
+  .cases { gap: 20px; }
+  .cases a { font-size: 15px; gap: 6px; }
+  .lead:has(.cases) { padding-top: 6px; }
+}
