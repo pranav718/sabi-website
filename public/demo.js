@@ -45,3 +45,67 @@ for (const block of document.querySelectorAll(".commands")) {
     reset = setTimeout(() => { status.textContent = ""; }, 2500);
   });
 }
+
+const playback = document.querySelector(".playback");
+if (playback) {
+  const button = playback.querySelector("button");
+  const slider = playback.querySelector("input");
+  const clock = playback.querySelector("span");
+  const requests = document.querySelectorAll(".request");
+  const intervals = document.querySelectorAll(".call");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const duration = Number(slider.max);
+  const slowdown = 32;
+  let frame;
+  let start;
+
+  function seek(ms) {
+    slider.value = ms;
+    slider.setAttribute("aria-valuetext", ms + " milliseconds");
+    clock.textContent = ms + " ms";
+    for (const request of requests) {
+      const length = Number(request.dataset.duration);
+      request.classList.toggle("running", ms < length);
+      request.style.setProperty("--progress", 100 * ms / length + "%");
+      request.style.setProperty("--elapsed", 100 * ms / duration + "%");
+    }
+    for (const interval of intervals) {
+      interval.classList.toggle("active", ms >= interval.dataset.start && ms < interval.dataset.end);
+    }
+    if (!frame) button.textContent = ms === duration ? "Replay" : "Play";
+  }
+
+  function pause() {
+    cancelAnimationFrame(frame);
+    frame = null;
+    button.classList.remove("playing");
+    seek(slider.valueAsNumber);
+  }
+
+  function tick(now) {
+    const elapsed = Math.max(0, Math.min(duration, Math.floor((now - start) / slowdown)));
+    seek(elapsed);
+    if (elapsed === duration) pause();
+    else frame = requestAnimationFrame(tick);
+  }
+
+  button.addEventListener("click", () => {
+    if (frame) return pause();
+    if (slider.valueAsNumber === duration) seek(0);
+    start = performance.now() - slider.valueAsNumber * slowdown;
+    button.textContent = "Pause";
+    button.classList.add("playing");
+    frame = requestAnimationFrame(tick);
+  });
+
+  function updateMotion() {
+    pause();
+    button.hidden = reduced.matches;
+  }
+
+  slider.addEventListener("input", pause);
+  reduced.addEventListener("change", updateMotion);
+  document.addEventListener("visibilitychange", pause);
+  updateMotion();
+  playback.hidden = false;
+}

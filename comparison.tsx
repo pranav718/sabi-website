@@ -18,11 +18,17 @@ export default function Comparison({ sample }: { sample: Sample }) {
         <a className="action" href="#demo">Run the demo <span aria-hidden="true">↓</span></a>
       </figcaption>
       <div className="timeline">
+        <div className="playback" hidden>
+          <button type="button">Replay</button>
+          <input type="range" min="0" max={checkout.duration} defaultValue={checkout.duration}
+            aria-label="Elapsed checkout time" />
+          <span aria-hidden="true">{checkout.duration} ms</span>
+        </div>
         <div className="ticks" aria-hidden="true">
           {[0, 1, 2, 3, 4].map(i => <span key={i}>{i * checkout.duration / 4} ms</span>)}
         </div>
         {[reference, checkout].map(trace => (
-          <div className="request" key={trace.duration}>
+          <div className="request" key={trace.duration} data-duration={trace.duration}>
             <div className="label">
               <strong>{trace === reference ? "Baseline" : "Regression"}</strong>
               <span>{trace.calls.length} {trace.calls.length === 1 ? "call" : "calls"}</span>
@@ -31,7 +37,8 @@ export default function Comparison({ sample }: { sample: Sample }) {
             <div className="plot" aria-hidden={trace === reference || undefined}>
               <div className="root" style={{ width: percent(trace.duration) }} />
               {trace.calls.map((call, index) => (
-                <div key={call.id} className={trace === checkout && retry ? "call slow" : "call"}
+                <div key={call.id} data-start={call.start} data-end={call.start + call.duration}
+                  className={trace === checkout && retry ? "call slow" : "call"}
                   style={{ left: percent(call.start), width: percent(call.duration) }}>
                   {!retry && <span aria-hidden="true">{index + 1}</span>}
                   {trace === checkout && !retry && (
