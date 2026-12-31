@@ -56,7 +56,7 @@ export default function Storage() {
               Use fresh directories for the live data and archive so earlier runs don’t affect the count.</p>
             <p>In the first terminal, start Sabi with a local archive. These short intervals
               let you watch a segment move during the demo.</p>
-            <Commands>{`./bin/sabi serve \\
+            <Commands label="Terminal 1 · Start the archive">{`./bin/sabi serve \\
   --data-dir ./data/live \\
   --cold-store-dir ./data/archive \\
   --cold-tier-after 5s \\
@@ -64,7 +64,7 @@ export default function Storage() {
   --maintenance-interval 1s`}</Commands>
             <p>In the second terminal, send ten checkouts. Each has one root span from
               the <code>web</code> service. Count those spans through the running server.</p>
-            <Commands>{`./bin/checkout-demo --otlp-http \\
+            <Commands label="Terminal 2 · Count live spans">{`./bin/checkout-demo --otlp-http \\
   http://127.0.0.1:4318
 ./bin/sabi query 'service=web | count()'`}</Commands>
             <p>Run <code>./bin/sabi status</code> until <code>cold</code> is at least 1
@@ -72,7 +72,7 @@ export default function Storage() {
               can move on the first maintenance pass.</p>
             <p>Stop the server in the first terminal with Ctrl+C.
               Repeat the count against the archive in the second terminal.</p>
-            <Commands>{`./bin/sabi query 'service=web | count()' \\
+            <Commands label="Terminal 2 · Read the archive">{`./bin/sabi query 'service=web | count()' \\
   --archive ./data/archive`}</Commands>
             <p>Both queries should report <samp>matched=10</samp>. To inspect the slow checkout,
               add <code>--archive ./data/archive</code> to the <code>sabi trace</code> command

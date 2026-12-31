@@ -287,26 +287,48 @@ h2 a { text-decoration: none; }
 h2 a:hover { text-decoration: underline 1px; }
 .guide p { line-height: 1.62; }
 .guide kbd { font-size: .85em; border: 1px solid var(--rule); border-bottom-width: 2px; padding: 1px 5px; }
-.commands { position: relative; margin: 20px 0 32px; }
-.commands pre { white-space: pre; padding-top: 48px; margin: 0; }
-@media (scripting: none) { .commands pre { padding-top: 20px; } }
-.commands button {
-  position: absolute;
-  right: 6px;
-  top: 2px;
-  padding: 0 14px;
+.commands {
+  background: var(--terminal);
+  margin: 20px 0 28px;
+  color: #f8f6ef;
+  border-radius: 4px;
+}
+.commands > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 16px;
   min-height: 44px;
   font-size: 15px;
-  color: white;
+  color: #d5d6ce;
+  border-bottom: 1px solid #ffffff30;
 }
-.commands button:hover { text-decoration: underline; }
-.commands button:focus-visible { outline-color: white; outline-offset: -4px; }
-.commands span {
-  position: absolute;
-  top: 13px;
-  left: 20px;
-  color: white;
+.commands pre {
+  white-space: pre;
+  background: transparent;
+  padding: 16px;
+  margin: 0;
   font-size: 15px;
+  line-height: 1.65;
+}
+.commands button:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: white;
+  padding: 0;
+}
+.commands button:hover { color: #98ddcb; }
+.commands button:focus-visible { outline-color: white; outline-offset: -1px; }
+.commands [role="status"] { color: #98ddcb; }
+.commands [role="status"]:empty, .commands div:has([role="status"]:not(:empty)) > span:first-child { display: none; }
+.commands [role="status"]:not(:empty) { order: -1; }
+@media (max-width: 520px) {
+  .commands > div { font-size: 14px; padding-inline: 12px; }
+  .commands pre { padding: 12px; font-size: 14px; }
+  .commands button svg { display: none; }
 }
 samp { font-size: 16px; color: var(--rust); }
 @media (max-width: 900px) {

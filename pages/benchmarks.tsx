@@ -80,7 +80,7 @@ export default function Benchmarks() {
           <Step id="reproduce" title="Repeat the five runs">
             <p>Use Git and Go {run1.go.slice(2)} on macOS or Linux. Run this in a new directory.
               The benchmark starts its own receiver and creates a fresh store for each run.</p>
-            <Commands>{`(
+            <Commands label="Shell · Replay five runs">{`(
   set -e
   git clone ${repo}
   cd sabi

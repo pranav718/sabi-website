@@ -1,12 +1,21 @@
 export const repo = "https://github.com/pranav718/sabi";
 const benchmarks = "/benchmarks/";
 
-export function Commands({ children }: { children: string }) {
+export function Commands({ label, children }: { label: string; children: string }) {
   return (
     <div className="commands">
-      <pre tabIndex={0}>{children}</pre>
-      <button hidden>Copy</button>
-      <span role="status" />
+      <div>
+        <span>{label}</span>
+        <button hidden aria-label={`Copy commands for ${label}`}>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+            <rect x="5" y="5" width="9" height="10" rx="1" />
+            <path d="M10 3V1H1v10h2" />
+          </svg>
+          Copy
+        </button>
+        <span role="status" />
+      </div>
+      <pre tabIndex={0} aria-label={label}>{children}</pre>
     </div>
   );
 }
