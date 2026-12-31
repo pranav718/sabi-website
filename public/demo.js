@@ -1,26 +1,31 @@
-const details = document.querySelector("figure details");
-const buttons = document.querySelectorAll("button[data-span]");
+const calls = document.querySelectorAll('input[name="query"]');
+const rows = document.querySelectorAll("button[data-span]");
+const timing = document.querySelector(".comparison summary [role=status]");
+const overview = timing?.textContent;
 
-function highlight(id) {
-  for (const button of buttons) {
-    button.setAttribute("aria-pressed", String(button.dataset.span === id));
+function selectCall(id) {
+  for (const call of calls) {
+    call.checked = call.value === id;
+    if (call.checked) timing.textContent = call.getAttribute("aria-label");
   }
-  for (const bar of document.querySelectorAll(".call")) {
-    bar.dataset.selected = String(bar.dataset.span === id);
+  if (!id) timing.textContent = overview;
+  for (const row of rows) {
+    row.setAttribute("aria-pressed", String(row.dataset.span === id));
   }
 }
 
-for (const button of buttons) {
-  button.disabled = false;
-  button.setAttribute("aria-pressed", "false");
-  button.addEventListener("click", () => {
-    highlight(button.getAttribute("aria-pressed") === "true" ? null : button.dataset.span);
+for (const call of calls) {
+  call.hidden = false;
+  call.addEventListener("change", () => selectCall(call.value));
+}
+
+for (const row of rows) {
+  row.disabled = false;
+  row.setAttribute("aria-pressed", "false");
+  row.addEventListener("click", () => {
+    selectCall(row.getAttribute("aria-pressed") === "true" ? null : row.dataset.span);
   });
 }
-
-details?.addEventListener("toggle", () => {
-  if (!details.open) highlight(null);
-});
 
 for (const block of document.querySelectorAll(".commands")) {
   const button = block.querySelector("button");

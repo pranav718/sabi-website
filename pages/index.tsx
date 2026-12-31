@@ -18,18 +18,14 @@ export default function Home() {
       </Head>
       <Header />
       <main id="content">
-        <section className="intro">
+        <section className="lead">
           <h1>Why did checkout take <em>{checkout.duration - reference.duration} ms</em> longer?</h1>
-          <div>
-            <p>The same {checkout.calls[0].duration} ms query ran {checkout.calls.length} times instead of once.
-              Sabi compares OpenTelemetry traces and shows you each call.</p>
-            <a className="action" href="#demo">Run the checkout demo <span aria-hidden="true">↓</span></a>
-          </div>
+          <p>The same {checkout.calls[0].duration} ms query ran {checkout.calls.length} times instead of once.</p>
         </section>
         <Comparison />
-        <p className="product">Sabi stores traces, logs and metrics on your laptop or a single server.
-          The CLI, server and storage engine ship in one Go binary.{" "}
-          <a href="/storage/">See how Sabi stores a trace</a>.</p>
+        <p className="product">Sabi compares OpenTelemetry traces and stores them alongside logs and metrics.
+          The server, CLI and <a href="/storage/">storage engine</a> ship in one Go binary.{" "}
+          <a href="/docs/">Connect your app</a>.</p>
         <Demo />
       </main>
       <Footer demoRevision={sample.revision} />

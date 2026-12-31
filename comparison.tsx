@@ -7,10 +7,13 @@ const percent = (ms: number) => (100 * ms / checkout.duration) + "%";
 
 export default function Comparison() {
   return (
-    <figure>
+    <figure className="comparison">
       <figcaption>
-        <code>POST /checkout</code>
-        <span>Demo · {sample.samples} healthy requests · {sample.windowMinutes} min baseline</span>
+        <div>
+          <code>POST /checkout</code>
+          <span>{sample.samples} requests · {sample.windowMinutes} min baseline</span>
+        </div>
+        <a className="action" href="#demo">Run the demo <span aria-hidden="true">↓</span></a>
       </figcaption>
       <div className="timeline">
         <div className="ticks" aria-hidden="true">
@@ -23,13 +26,17 @@ export default function Comparison() {
               <span>{trace.calls.length} {trace.calls.length === 1 ? "call" : "calls"}</span>
               <b>{trace.duration} ms</b>
             </div>
-            <div className="plot" aria-hidden="true">
-              <div className="root" style={{ width: percent(trace.duration) }}>
-                <b>{trace.duration} ms</b>
-              </div>
-              {trace.calls.map(call => (
-                <div key={call.id} className="call" data-span={call.id}
-                  style={{ left: percent(call.start), width: percent(call.duration) }} />
+            <div className="plot" aria-hidden={trace === reference || undefined}>
+              <div className="root" style={{ width: percent(trace.duration) }} />
+              {trace.calls.map((call, index) => (
+                <div key={call.id} className="call"
+                  style={{ left: percent(call.start), width: percent(call.duration) }}>
+                  <span aria-hidden="true">{index + 1}</span>
+                  {trace === checkout && (
+                    <input type="radio" name="query" hidden value={call.id}
+                      aria-label={`Call ${index + 1}, SELECT order, ${call.start} to ${call.start + call.duration} ms`} />
+                  )}
+                </div>
               ))}
             </div>
           </div>
@@ -42,7 +49,10 @@ export default function Comparison() {
         </div>
       </div>
       <details>
-        <summary>Inspect the {checkout.calls.length} database calls</summary>
+        <summary>
+          Inspect all {checkout.calls.length} calls
+          <span role="status">SELECT order · {checkout.calls[0].duration} ms each</span>
+        </summary>
         <p>Each span records one call to <code>SELECT order</code>. The calls ran one after another.</p>
         <table>
           <thead><tr><th>Call</th><th>Start</th><th>Duration</th><th>Span ID</th></tr></thead>
