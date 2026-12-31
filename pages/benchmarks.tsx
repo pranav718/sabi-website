@@ -1,5 +1,6 @@
 import type { PageConfig } from "next";
 import Head from "next/head";
+import { Guide, Step } from "../guide";
 import { Header, Footer, Commands, repo } from "../layout";
 import run1 from "../public/reports/run-1.json";
 import run2 from "../public/reports/run-2.json";
@@ -60,9 +61,8 @@ export default function Benchmarks() {
             ))}
           </div>
         </figure>
-        <section className="guide">
-          <h2>What the clock measures</h2>
-          <div>
+        <Guide>
+          <Step id="method" title="What the clock measures">
             <p>One client sent {formatInt(run1.batch_size)} spans per request over loopback.
               The client and server shared a Go process. Each synthetic checkout had a root span
               and three children.</p>
@@ -76,11 +76,8 @@ export default function Benchmarks() {
               8 GB of memory, macOS 26.6.2 and Go {run1.go.slice(2)}.
               See the <a href={repo + "/blob/" + run1.revision + "/internal/bench/REPLAY.md"}>replay method</a> at{" "}
               <code>{run1.revision.slice(0, 7)}</code>.</p>
-          </div>
-        </section>
-        <section className="guide" id="reproduce">
-          <h2>Repeat the five runs</h2>
-          <div>
+          </Step>
+          <Step id="reproduce" title="Repeat the five runs">
             <p>Use Git and Go {run1.go.slice(2)} on macOS or Linux. Run this in a new directory.
               The benchmark starts its own receiver and creates a fresh store for each run.</p>
             <Commands>{`(
@@ -104,8 +101,8 @@ export default function Benchmarks() {
               the same number of verified spans after the store reopens.</p>
             <p>To check the rate, divide <code>accepted</code> by <code>ingest_ns</code> and
               multiply by one billion. Sort the five rates and take the middle value.</p>
-          </div>
-        </section>
+          </Step>
+        </Guide>
       </main>
       <Footer />
     </>
