@@ -16,10 +16,11 @@ export function Header({ current }: { current?: "storage" | "benchmarks" | "docs
     <header>
       <a className="skip" href="#content">Skip to content</a>
       <a className="brand" href="/">Sabi</a>
-      <nav>
-        <a href="/storage/" aria-current={current === "storage" ? "page" : undefined}>Storage</a>
+      <span className="descriptor">OpenTelemetry on one machine</span>
+      <nav aria-label="Main">
         <a href="/docs/" aria-current={current === "docs" ? "page" : undefined}>Docs</a>
-        <a className="benchmarks" href={benchmarks} aria-current={current === "benchmarks" ? "page" : undefined}>Benchmarks</a>
+        <a href="/storage/" aria-current={current === "storage" ? "page" : undefined}>Storage</a>
+        <a href={benchmarks} aria-current={current === "benchmarks" ? "page" : undefined}>Benchmarks</a>
         <a href={repo}>GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
