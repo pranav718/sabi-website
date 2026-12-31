@@ -53,16 +53,16 @@ const stages = [
 
 function WriteLayers() {
   return (
-    <svg className="layers" viewBox="0 0 460 476" aria-hidden="true">
+    <svg className="layers" viewBox="0 0 460 512" aria-hidden="true">
       <defs>
         <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
           <path d="M0 5 5 0" stroke="currentColor" strokeWidth="1.4" />
         </pattern>
       </defs>
-      <path d="M24 52v276M62 52v368m320-368v368" stroke="var(--rule)" strokeDasharray="3 4" />
-      <path d="M24 328v92" stroke="var(--rust)" strokeDasharray="3 5" />
+      <path d="M24 52v300M62 52v400m320-400v400" stroke="var(--rule)" strokeDasharray="3 4" />
+      <path d="M24 352v100" stroke="var(--rust)" strokeDasharray="3 5" />
       {stages.map(({ title, drawing }, i) => (
-        <g key={title} className="layer" transform={`translate(0 ${52 + i * 92})`}>
+        <g key={title} className="layer" transform={`translate(0 ${52 + i * 100})`}>
           <path d="M24 0h38m320 0h36" stroke="currentColor" />
           <circle cx="24" r="4" fill="var(--paper)" stroke="currentColor" strokeWidth="2" />
           <text x="428" y="5" fill="currentColor">0{i + 1}</text>
@@ -71,11 +71,12 @@ function WriteLayers() {
             <path fill="url(#hatch)" d="M62 0 222 40v10L62 10Z" />
             <path fill="currentColor" d="M222 40 382 0v10L222 50Z" />
           </g>
-          <g transform="matrix(1 .25 -1 .25 222 -40)" fill="currentColor">
+          <g className="records" transform="matrix(1 .25 -1 .25 222 -40)" fill="currentColor">
             {drawing}
           </g>
         </g>
       ))}
+      <circle className="packet" cx="24" r="7" />
     </svg>
   );
 }
@@ -84,16 +85,21 @@ export default function StorageDiagram() {
   return (
     <figure className="storage">
       <figcaption>
-        <code>POST /checkout</code>
-        <span>{sample.checkout.calls.length + 1} spans · 1 warning · {sample.checkout.duration} ms</span>
+        <div>
+          <code>POST /checkout</code>
+          <span role="status">{sample.checkout.calls.length + 1} spans · 1 warning · {sample.checkout.duration} ms</span>
+        </div>
+        <button className="follow" hidden>Follow a write</button>
       </figcaption>
       <div className="write-path">
         <WriteLayers />
         <ol>
           {stages.map(({ title, detail }) => (
             <li key={title}>
-              <strong>{title}</strong>
-              {detail}
+              <button disabled>
+                <strong>{title}</strong>
+                {detail}
+              </button>
             </li>
           ))}
         </ol>
