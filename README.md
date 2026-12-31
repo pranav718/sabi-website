@@ -17,7 +17,13 @@ Open [localhost:3000](http://localhost:3000). Stop the development server before
 
 Run `npm run build` and publish the contents of `out/` at the root of a static host. Include `_next/` for CSS and fonts. Serve directory indexes for `/slow-query/`, `/docs/`, `/storage/` and `/benchmarks/`. Return `404.html` with status 404 for unknown paths.
 
-Check each route with a direct reload. Expand the database calls on the homepage, select a span and copy a command. With JavaScript disabled the calls, commands and reports should still be readable.
+Check each route with a direct reload. Copy a command and check that the terminal label stays out of the clipboard. With JavaScript disabled, the calls, commands, storage steps and reports should still be readable.
+
+## Check the animations
+
+- Replay the checkout and pause it. Focus the slider and use the arrow keys to reach 19 ms. The second query starts at that point. The baseline request finishes at 29 ms. On the slow query page, the retry marker sits at 125 ms. The clock runs at 1/32 speed.
+- On the storage page, follow a write, pause it and select active memory. The third layer should light up. The walkthrough shows the order of steps. Its pacing does not measure write latency.
+- Enable reduced motion. The slider and storage steps should still work by hand, with automatic playback controls hidden.
 
 ## Check the examples
 

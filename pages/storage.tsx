@@ -23,6 +23,7 @@ export default function Storage() {
           </div>
         </section>
         <StorageDiagram />
+        <script type="module" src="/storage.js" />
         <Guide>
           <Step id="recovery" title="What survives a restart?">
             <p>The checkout demo sends spans to <code>/v1/traces</code> and the warning
