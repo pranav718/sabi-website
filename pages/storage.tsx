@@ -1,5 +1,6 @@
 import type { PageConfig } from "next";
 import Head from "next/head";
+import { Guide, Step } from "../guide";
 import { Commands, Footer, Header, repo } from "../layout";
 import StorageDiagram from "../storage-diagram";
 
@@ -22,9 +23,8 @@ export default function Storage() {
           </div>
         </section>
         <StorageDiagram />
-        <section className="guide">
-          <h2>What survives a restart?</h2>
-          <div>
+        <Guide>
+          <Step id="recovery" title="What survives a restart?">
             <p>The checkout demo sends spans to <code>/v1/traces</code> and the warning
               to <code>/v1/logs</code> over HTTP. Sabi writes each batch to the write-ahead log
               before adding it to memory. After a successful write, live tail subscribers receive the new spans.</p>
@@ -38,11 +38,8 @@ export default function Storage() {
               <p>Use <code>--wal-sync always</code> to wait for the sync before Sabi acknowledges
                 a batch. With <code>--wal-sync off</code>, Sabi syncs only when it rotates the log or shuts down cleanly.</p>
             </details>
-          </div>
-        </section>
-        <section className="guide">
-          <h2>How segments change</h2>
-          <div>
+          </Step>
+          <Step id="segments" title="How segments change">
             <p>By default, Sabi flushes the in-memory table at 16 MiB or every 30 seconds.
               It groups up to 4,096 rows at a time and compresses each column with Zstandard.
               A query for checkout durations can skip the span attributes.</p>
@@ -52,17 +49,14 @@ export default function Storage() {
             <p>By default, Sabi keeps data locally without an age or size limit.
               See <a href={repo + "/blob/main/docs/operations.md"}>retention and recovery</a> before
               setting a limit.</p>
-          </div>
-        </section>
-        <section className="guide" id="archive">
-          <h2>Read the trace with the server stopped</h2>
-          <div>
+          </Step>
+          <Step id="archive" title="Read the trace with the server stopped">
             <p>Build both binaries in the <a href="/#demo">checkout demo</a>, then stop the server
               with Ctrl+C. Open two terminals in the same <code>sabi</code> directory.
               Use fresh directories for the live data and archive so earlier runs don’t affect the count.</p>
             <p>In the first terminal, start Sabi with a local archive. These short intervals
               let you watch a segment move during the demo.</p>
-            <Commands>{`./bin/sabi serve \\
+            <Commands label="Terminal 1 · Start the archive">{`./bin/sabi serve \\
   --data-dir ./data/live \\
   --cold-store-dir ./data/archive \\
   --cold-tier-after 5s \\
@@ -70,7 +64,7 @@ export default function Storage() {
   --maintenance-interval 1s`}</Commands>
             <p>In the second terminal, send ten checkouts. Each has one root span from
               the <code>web</code> service. Count those spans through the running server.</p>
-            <Commands>{`./bin/checkout-demo --otlp-http \\
+            <Commands label="Terminal 2 · Count live spans">{`./bin/checkout-demo --otlp-http \\
   http://127.0.0.1:4318
 ./bin/sabi query 'service=web | count()'`}</Commands>
             <p>Run <code>./bin/sabi status</code> until <code>cold</code> is at least 1
@@ -78,14 +72,14 @@ export default function Storage() {
               can move on the first maintenance pass.</p>
             <p>Stop the server in the first terminal with Ctrl+C.
               Repeat the count against the archive in the second terminal.</p>
-            <Commands>{`./bin/sabi query 'service=web | count()' \\
+            <Commands label="Terminal 2 · Read the archive">{`./bin/sabi query 'service=web | count()' \\
   --archive ./data/archive`}</Commands>
             <p>Both queries should report <samp>matched=10</samp>. To inspect the slow checkout,
               add <code>--archive ./data/archive</code> to the <code>sabi trace</code> command
               with <code>--logs</code> from your demo output. Use <code>./bin/sabi</code> if
               the binary isn’t on your path.</p>
-          </div>
-        </section>
+          </Step>
+        </Guide>
       </main>
       <Footer />
     </>

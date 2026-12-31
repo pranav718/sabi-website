@@ -109,3 +109,23 @@ if (playback) {
   updateMotion();
   playback.hidden = false;
 }
+
+const steps = document.querySelectorAll(".guide");
+if (steps.length > 1) {
+  const links = document.querySelectorAll(".reading li a");
+  let active;
+  function markStep() {
+    let current = 0;
+    steps.forEach((step, index) => {
+      if (step.getBoundingClientRect().top <= 64) current = index;
+    });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 1) current = steps.length - 1;
+    if (active === links[current]) return;
+    active?.removeAttribute("aria-current");
+    active = links[current];
+    active.setAttribute("aria-current", "location");
+  }
+  window.addEventListener("scroll", markStep);
+  window.addEventListener("resize", markStep);
+  markStep();
+}
