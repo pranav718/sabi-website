@@ -63,6 +63,7 @@ function WriteLayers() {
       <path d="M24 352v100" stroke="var(--rust)" strokeDasharray="3 5" />
       {stages.map(({ title, drawing }, i) => (
         <g key={title} className="layer" transform={`translate(0 ${52 + i * 100})`}>
+          <rect x="12" y="-45" width="438" height="100" fill="transparent" />
           <path d="M24 0h38m320 0h36" stroke="currentColor" />
           <circle cx="24" r="4" fill="var(--paper)" stroke="currentColor" strokeWidth="2" />
           <text x="428" y="5" fill="currentColor">0{i + 1}</text>

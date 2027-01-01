@@ -23,6 +23,7 @@ Check each route with a direct reload. Copy a command and check that the termina
 
 - Replay the checkout and pause it. Focus the slider and use the arrow keys to reach 19 ms. The second query starts at that point. The baseline request finishes at 29 ms. On the slow query page, the retry marker sits at 125 ms. The clock runs at 1/32 speed.
 - On the storage page, follow a write, pause it and select active memory. The third layer should light up. The walkthrough shows the order of steps. Its pacing does not measure write latency.
+- Hover over either timeline to inspect that instant in both requests. Move away to restore the clock. Hover over a storage layer or its description to preview the stage. Click or tap to keep the stage selected. A running walkthrough should resume when the pointer leaves a preview.
 - Enable reduced motion. The slider and storage steps should still work by hand, with automatic playback controls hidden.
 
 ## Check the examples
