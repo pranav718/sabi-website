@@ -15,8 +15,8 @@ export default function Storage() {
       </Head>
       <Header current="storage" />
       <main id="content">
-        <section className="intro">
-          <h1>How Sabi stores a <em>trace</em></h1>
+        <section className="intro py-[clamp(30px,4vw,54px)]">
+          <h1 className="text-[clamp(38px,4.5vw,60px)] text-balance">How Sabi stores a <em>trace</em></h1>
           <div>
             <p>You can find the <a href="/">slow checkout</a> before Sabi writes its first segment.
               The server searches memory alongside the files on disk.</p>

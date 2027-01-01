@@ -1,9 +1,10 @@
-const calls = document.querySelectorAll('input[name="query"]');
-const rows = document.querySelectorAll("button[data-span]");
+const calls = document.querySelectorAll<HTMLInputElement>('input[name="query"]');
+const rows = document.querySelectorAll<HTMLButtonElement>("button[data-span]");
 const timing = document.querySelector(".comparison summary [role=status]");
-const overview = timing?.textContent;
+const overview = timing?.textContent ?? "";
 
-function selectCall(id) {
+function selectCall(id: string | null) {
+  if (!timing) return;
   for (const call of calls) {
     call.checked = call.value === id;
     if (call.checked) timing.textContent = call.getAttribute("aria-label");
@@ -23,7 +24,7 @@ for (const row of rows) {
   row.disabled = false;
   row.setAttribute("aria-pressed", "false");
   row.addEventListener("click", () => {
-    selectCall(row.getAttribute("aria-pressed") === "true" ? null : row.dataset.span);
+    selectCall(row.getAttribute("aria-pressed") === "true" ? null : row.dataset.span!);
   });
 }
 
@@ -31,37 +32,39 @@ for (const block of document.querySelectorAll(".commands")) {
   const button = block.querySelector("button");
   const status = block.querySelector('[role="status"]');
   const code = block.querySelector("pre");
-  let reset;
+  if (!button || !status || !code) continue;
+  let reset: number;
   button.hidden = false;
   button.addEventListener("click", async () => {
     clearTimeout(reset);
     try {
-      await navigator.clipboard.writeText(code.textContent);
+      await navigator.clipboard.writeText(code.textContent ?? "");
       status.textContent = "Copied";
     } catch {
-      window.getSelection().selectAllChildren(code);
+      window.getSelection()?.selectAllChildren(code);
       status.textContent = "Copy the selection";
     }
-    reset = setTimeout(() => { status.textContent = ""; }, 2500);
+    reset = window.setTimeout(() => { status.textContent = ""; }, 2500);
   });
 }
 
-const playback = document.querySelector(".playback");
-if (playback) {
-  const button = playback.querySelector("button");
-  const slider = playback.querySelector("input");
-  const clock = playback.querySelector("span");
-  const requests = document.querySelectorAll(".request");
-  const intervals = document.querySelectorAll(".call");
+const playback = document.querySelector<HTMLElement>(".playback");
+if (playback && timing) {
+  const readout = timing;
+  const button = playback.querySelector("button")!;
+  const slider = playback.querySelector("input")!;
+  const clock = playback.querySelector("span")!;
+  const requests = document.querySelectorAll<HTMLElement>(".request");
+  const intervals = document.querySelectorAll<HTMLElement>(".call");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const duration = Number(slider.max);
   const slowdown = 32;
-  let frame;
-  let start;
-  let preview;
+  let frame: number | null = null;
+  let start: number;
+  let preview: { position: number; playing: boolean } | null = null;
 
-  function seek(ms) {
-    slider.value = ms;
+  function seek(ms: number) {
+    slider.valueAsNumber = ms;
     slider.setAttribute("aria-valuetext", ms + " milliseconds");
     clock.textContent = ms + " ms";
     for (const request of requests) {
@@ -71,19 +74,19 @@ if (playback) {
       request.style.setProperty("--elapsed", 100 * ms / duration + "%");
     }
     for (const interval of intervals) {
-      interval.classList.toggle("active", ms >= interval.dataset.start && ms < interval.dataset.end);
+      interval.classList.toggle("active", ms >= Number(interval.dataset.start) && ms < Number(interval.dataset.end));
     }
     if (!frame && !preview) button.textContent = ms === duration ? "Replay" : "Play";
   }
 
   function pause() {
-    cancelAnimationFrame(frame);
+    if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
     button.classList.remove("playing");
     seek(slider.valueAsNumber);
   }
 
-  function tick(now) {
+  function tick(now: number) {
     const elapsed = Math.max(0, Math.min(duration, Math.floor((now - start) / slowdown)));
     seek(elapsed);
     if (elapsed === duration) pause();
@@ -104,27 +107,27 @@ if (playback) {
     preview = null;
     seek(position);
     if (playing) play();
-    timing.textContent = document.querySelector('input[name="query"]:checked')?.getAttribute("aria-label") ?? overview;
+    readout.textContent = document.querySelector('input[name="query"]:checked')?.getAttribute("aria-label") ?? overview;
   }
 
-  for (const plot of document.querySelectorAll(".plot")) {
+  for (const plot of document.querySelectorAll<HTMLElement>(".plot")) {
     plot.addEventListener("pointermove", event => {
       if (event.pointerType !== "mouse" || event.buttons) return;
       if (!preview) {
         preview = { position: slider.valueAsNumber, playing: Boolean(frame) };
-        cancelAnimationFrame(frame);
+        if (frame !== null) cancelAnimationFrame(frame);
         frame = null;
       }
       const { left, width } = plot.getBoundingClientRect();
       const ms = Math.floor((event.clientX - left) * duration / width);
       if (ms !== slider.valueAsNumber) seek(ms);
-      const call = plot.querySelector(".call.active");
+      const call = plot.querySelector<HTMLElement>(".call.active");
       let text = overview;
-      if (call && !event.target.closest(".retry")) {
+      if (call && event.target instanceof Element && !event.target.closest(".retry")) {
         text = call.querySelector("input")?.getAttribute("aria-label")
           ?? `SELECT order · ${call.dataset.start} to ${call.dataset.end} ms`;
       }
-      if (timing.textContent !== text) timing.textContent = text;
+      if (readout.textContent !== text) readout.textContent = text;
     });
     plot.addEventListener("pointerleave", endPreview);
   }
@@ -148,7 +151,7 @@ if (playback) {
 const steps = document.querySelectorAll(".guide");
 if (steps.length > 1) {
   const links = document.querySelectorAll(".reading li a");
-  let active;
+  let active: Element | undefined;
   function markStep() {
     let current = 0;
     steps.forEach((step, index) => {

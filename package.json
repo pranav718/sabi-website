@@ -2,8 +2,9 @@
   "name": "sabi-website",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build"
+    "browser": "tsc -p tsconfig.browser.json",
+    "dev": "npm run browser && next dev",
+    "build": "npm run browser && next build"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "6.0.1",
@@ -13,9 +14,12 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "postcss": "8.5.35",
+    "tailwindcss": "4.3.5",
     "typescript": "^5.9.3"
   }
 }

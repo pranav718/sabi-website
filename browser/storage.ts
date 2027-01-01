@@ -1,15 +1,17 @@
-const diagram = document.querySelector(".layers");
-const layers = diagram.querySelectorAll(".layer");
-const stages = document.querySelectorAll(".write-path li button");
-const packet = diagram.querySelector(".packet");
-const follow = document.querySelector(".follow");
-const stageName = document.querySelector(".storage [role=status]");
+export {};
+
+const diagram = document.querySelector(".layers")!;
+const layers = diagram.querySelectorAll<SVGGElement>(".layer");
+const stages = document.querySelectorAll<HTMLButtonElement>(".write-path li button");
+const packet = diagram.querySelector<SVGCircleElement>(".packet")!;
+const follow = document.querySelector<HTMLButtonElement>(".follow")!;
+const stageName = document.querySelector(".storage [role=status]")!;
 const overview = stageName.textContent;
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let current = -1;
-let preview = null;
+let preview: number | null = null;
 let playing = false;
-let timer;
+let timer: number | undefined;
 
 function render() {
   const index = preview ?? current;
@@ -22,12 +24,12 @@ function render() {
   });
   const position = layers[Math.max(0, index)].transform.baseVal[0].matrix.f;
   packet.style.transform = `translateY(${position}px)`;
-  stageName.textContent = index < 0 ? overview : stages[index].querySelector("strong").textContent;
+  stageName.textContent = index < 0 ? overview : stages[index].querySelector("strong")!.textContent;
 
   clearTimeout(timer);
   if (playing) {
     follow.textContent = "Pause";
-    if (preview === null) timer = setTimeout(advance, 2200);
+    if (preview === null) timer = window.setTimeout(advance, 2200);
   } else {
     follow.textContent = current < 0 ? "Follow a write" : current === stages.length - 1 ? "Replay" : "Continue";
   }
@@ -55,7 +57,7 @@ stages.forEach((stage, index) => {
   stage.disabled = false;
   for (const target of [stage, layers[index]]) {
     target.addEventListener("pointerenter", event => {
-      if (event.pointerType !== "mouse") return;
+      if (!(event instanceof PointerEvent) || event.pointerType !== "mouse") return;
       preview = index;
       render();
     });
