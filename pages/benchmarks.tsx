@@ -36,27 +36,28 @@ export default function Benchmarks() {
             <a className="action mt-6 gap-5.5 max-md:mt-4.5" href="#reproduce">Run the benchmark <span aria-hidden="true">↓</span></a>
           </div>
         </section>
-        <figure className="replay">
+        <figure className="replay border-b-0 pb-6.5">
           <figcaption>
             <span>OTLP over HTTP · Batched WAL sync</span>
-            <span className="legend"><b>Ingest</b><b>Final flush</b></span>
+            <span className="legend flex items-center gap-6"><b>Ingest</b><b>Final flush</b></span>
           </figcaption>
-          <div className="bench-timeline">
-            <div className="ticks" aria-hidden="true">
+          <div className="bench-timeline grid grid-cols-[120px_1fr_168px_160px] items-center max-lg:block">
+            <div className="ticks my-2.5 max-lg:hidden" aria-hidden="true">
               {[0, 60, 120, 180, 240].map(ms => <span key={ms}>{ms} ms</span>)}
             </div>
             {runs.map((run, i) => (
-              <div className="bench-run" key={i}>
-                <a href={`/reports/run-${i + 1}.json`}>Run {i + 1} <span>JSON</span></a>
-                <div className="bench-track" aria-hidden="true">
-                  <span className="ingest" style={{ width: barPercent(run.ingest_ns) }} />
-                  <span className="flush" style={{ width: barPercent(run.flush_ns) }} />
+              <div className="bench-run col-span-full grid min-h-[66px] grid-cols-subgrid items-center max-lg:grid-cols-[auto_1fr] max-lg:pb-3" key={i}>
+                <a className="w-fit py-2.5" href={`/reports/run-${i + 1}.json`}>Run {i + 1} <span className="text-sm text-muted">JSON</span></a>
+                <div className="bench-track flex h-full border-r border-rule py-[21px] max-lg:col-span-full max-lg:h-4.5 max-lg:py-0" aria-hidden="true">
+                  <span className="ingest bg-teal" style={{ width: barPercent(run.ingest_ns) }} />
+                  <span className="flush border-l-2 border-paper" style={{ width: barPercent(run.flush_ns) }} />
                 </div>
-                <span className="timings">
+                <span className="timings grid text-right text-base text-muted
+                  max-lg:col-span-full max-lg:mt-1.5 max-lg:flex max-lg:justify-between max-lg:text-caption">
                   <span>{formatMs(run.ingest_ns)} ingest</span>
                   <span>{formatMs(run.flush_ns)} flush</span>
                 </span>
-                <strong>{formatInt(run.spans_per_second)} spans/s</strong>
+                <strong className="text-right text-[17px] max-lg:col-start-2 max-lg:row-start-1 max-lg:text-base">{formatInt(run.spans_per_second)} spans/s</strong>
               </div>
             ))}
           </div>

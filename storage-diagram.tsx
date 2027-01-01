@@ -53,7 +53,7 @@ const stages = [
 
 function WriteLayers() {
   return (
-    <svg className="layers" viewBox="0 0 460 512" aria-hidden="true">
+    <svg className="layers m-auto w-full max-w-[425px] max-[741px]:mb-5 max-[741px]:max-w-[300px]" viewBox="0 0 460 512" aria-hidden="true">
       <defs>
         <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
           <path d="M0 5 5 0" stroke="currentColor" strokeWidth="1.4" />
@@ -62,7 +62,7 @@ function WriteLayers() {
       <path d="M24 52v300M62 52v400m320-400v400" stroke="var(--color-rule)" strokeDasharray="3 4" />
       <path d="M24 352v100" stroke="var(--color-rust)" strokeDasharray="3 5" />
       {stages.map(({ title, drawing }, i) => (
-        <g key={title} className="layer" transform={`translate(0 ${52 + i * 100})`}>
+        <g key={title} className="layer font-mono text-base leading-[normal] text-teal last-of-type:text-rust" transform={`translate(0 ${52 + i * 100})`}>
           <rect x="12" y="-45" width="438" height="100" fill="transparent" />
           <path d="M24 0h38m320 0h36" stroke="currentColor" />
           <circle cx="24" r="4" fill="var(--color-paper)" stroke="currentColor" strokeWidth="2" />
@@ -77,41 +77,43 @@ function WriteLayers() {
           </g>
         </g>
       ))}
-      <circle className="packet" cx="24" r="7" />
+      <circle className="packet pointer-events-none fill-ink stroke-paper stroke-2 opacity-0" cx="24" r="7" />
     </svg>
   );
 }
 
 export default function StorageDiagram() {
   return (
-    <figure className="storage">
-      <figcaption>
-        <div>
+    <figure className="storage border-ink border-b-0">
+      <figcaption className="flex-row flex-wrap items-center max-lg:gap-2 max-[381px]:grid max-[381px]:gap-2.5">
+        <div className="flex items-baseline gap-5 max-lg:grid max-lg:gap-0 max-[741px]:flex-1">
           <code>POST /checkout</code>
           <span role="status">{sample.checkout.calls.length + 1} spans · 1 warning · {sample.checkout.duration} ms</span>
         </div>
-        <button className="follow" hidden>Follow a write</button>
+        <button className="follow w-[146px] px-3.5 max-lg:w-[130px] max-lg:px-2" hidden>Follow a write</button>
       </figcaption>
-      <div className="write-path">
+      <div className="write-path grid grid-cols-[43%_1fr] items-center gap-[8%] pt-1 pb-7.5 max-lg:gap-[4%] max-[741px]:block max-[741px]:pb-4">
         <WriteLayers />
         <ol>
           {stages.map(({ title, detail }) => (
-            <li key={title}>
-              <button disabled>
-                <strong>{title}</strong>
+            <li key={title} className="not-first:border-t not-first:border-rule">
+              <button disabled
+                className="grid min-h-[92px] w-full grid-cols-[44px_1fr] content-center py-3 text-left text-base text-muted disabled:cursor-text
+                  max-[741px]:min-h-0 max-[741px]:grid-cols-[36px_1fr]">
+                <strong className="font-serif text-[23px] leading-7.5 font-medium tracking-[-.035em] max-[741px]:text-xl/7.5">{title}</strong>
                 {detail}
               </button>
             </li>
           ))}
         </ol>
       </div>
-      <dl className="read-paths">
+      <dl className="read-paths border-t border-rule py-4 max-[741px]:text-base">
         <div>
-          <dt>Through the server</dt>
+          <dt className="font-semibold text-teal">Through the server</dt>
           <dd>Memory, local segments and any configured archive</dd>
         </div>
         <div>
-          <dt>With <code>--archive</code></dt>
+          <dt className="font-semibold text-rust">With <code>--archive</code></dt>
           <dd>Archived segments only, even when the server is offline</dd>
         </div>
       </dl>
