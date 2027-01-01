@@ -3,19 +3,19 @@ const benchmarks = "/benchmarks/";
 
 export function Commands({ label, children }: { label: string; children: string }) {
   return (
-    <div className="commands">
-      <div>
+    <div className="commands mt-5 mb-7 rounded-sm bg-terminal text-[#f8f6ef]">
+      <div className="flex min-h-11 items-center justify-between gap-2 border-b border-[#ffffff30] px-4 text-caption text-[#d5d6ce] max-xs:px-3 max-xs:text-sm">
         <span>{label}</span>
-        <button hidden aria-label={`Copy commands for ${label}`}>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+        <button className="inline-flex min-h-11 items-center gap-2 text-white hover:text-[#98ddcb] focus-visible:outline-white focus-visible:-outline-offset-1" hidden aria-label={`Copy commands for ${label}`}>
+          <svg className="max-xs:hidden" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
             <rect x="5" y="5" width="9" height="10" rx="1" />
             <path d="M10 3V1H1v10h2" />
           </svg>
           Copy
         </button>
-        <span role="status" />
+        <span className="order-first text-[#98ddcb] empty:hidden" role="status" />
       </div>
-      <pre tabIndex={0} aria-label={label}>{children}</pre>
+      <pre className="m-0 bg-transparent p-4 text-caption leading-[1.65] whitespace-pre max-xs:p-3 max-xs:text-sm" tabIndex={0} aria-label={label}>{children}</pre>
     </div>
   );
 }

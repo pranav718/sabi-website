@@ -33,7 +33,7 @@ export default function Benchmarks() {
             <p>Across five runs on an {run1.cpu_model}, Sabi accepted {formatInt(rates[0])} to{" "}
               {formatInt(rates[rates.length - 1])} spans per second.
               The median was <strong>{formatInt(median)} spans/s</strong>.</p>
-            <a className="action" href="#reproduce">Run the benchmark <span aria-hidden="true">↓</span></a>
+            <a className="action mt-6 gap-5.5 max-md:mt-4.5" href="#reproduce">Run the benchmark <span aria-hidden="true">↓</span></a>
           </div>
         </section>
         <figure className="replay">
