@@ -1,7 +1,7 @@
 import type { PageConfig } from "next";
 import Head from "next/head";
 import { Guide, Step } from "../guide";
-import { Commands, Footer, Header, repo } from "../layout";
+import { BrowserScript, Commands, Footer, Header, repo } from "../layout";
 import StorageDiagram from "../storage-diagram";
 
 export const config: PageConfig = { unstable_runtimeJS: false };
@@ -23,7 +23,7 @@ export default function Storage() {
           </div>
         </section>
         <StorageDiagram />
-        <script type="module" src="/storage.js" />
+        <BrowserScript src="/storage.js" />
         <Guide>
           <Step id="recovery" title="What survives a restart?">
             <p>The checkout demo sends spans to <code>/v1/traces</code> and the warning

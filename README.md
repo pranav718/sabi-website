@@ -21,7 +21,7 @@ Both `npm run dev` and `npm run build` compile the interactive scripts in [brows
 
 Run `npm run build` and publish the contents of `out/` at the root of a static host. Include `_next/` for CSS and fonts. Serve directory indexes for `/slow-query/`, `/docs/`, `/storage/` and `/benchmarks/`. Return `404.html` with status 404 for unknown paths.
 
-Check each route with a direct reload. Copy a command and check that the terminal label stays out of the clipboard. With JavaScript disabled, the calls, commands, checkout drawing and reports should still be readable.
+Reload each route in development and check the browser console for hydration warnings. Repeat the interaction checks on the static export, which runs without the Next.js client runtime. Copy a command and check that the terminal label stays out of the clipboard. With JavaScript disabled, the calls, commands, checkout drawing and reports should still be readable.
 
 ## Check the animations
 

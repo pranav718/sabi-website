@@ -1,5 +1,14 @@
+import Script from "next/script";
+
 export const repo = "https://github.com/pranav718/sabi";
 const benchmarks = "/benchmarks/";
+
+export function BrowserScript({ src }: { src: string }) {
+  // Only next dev hydrates these pages. The static export has no Next.js runtime.
+  return process.env.NODE_ENV === "development"
+    ? <Script src={src} type="module" strategy="afterInteractive" />
+    : <script src={src} type="module" />;
+}
 
 export function Commands({ label, children }: { label: string; children: string }) {
   return (

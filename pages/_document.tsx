@@ -9,7 +9,6 @@ export default function Document() {
       <body className="mx-auto w-[min(89%,1120px)] text-lg max-md:w-[calc(100%-40px)] max-xs:w-[calc(100%-32px)]">
         <Main />
         <NextScript />
-        <script defer src="/demo.js" />
       </body>
     </Html>
   );
