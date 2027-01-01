@@ -21,16 +21,17 @@ Both `npm run dev` and `npm run build` compile the interactive scripts in [brows
 
 Run `npm run build` and publish the contents of `out/` at the root of a static host. Include `_next/` for CSS and fonts. Serve directory indexes for `/slow-query/`, `/docs/`, `/storage/` and `/benchmarks/`. Return `404.html` with status 404 for unknown paths.
 
-Check each route with a direct reload. Copy a command and check that the terminal label stays out of the clipboard. With JavaScript disabled, the calls, commands, storage steps and reports should still be readable.
+Check each route with a direct reload. Copy a command and check that the terminal label stays out of the clipboard. With JavaScript disabled, the calls, commands, checkout drawing and reports should still be readable.
 
 ## Check the animations
 
 - Replay the checkout and pause it. Focus the slider and use the arrow keys to reach 19 ms. The second query starts at that point. The baseline request finishes at 29 ms. On the slow query page, the retry marker sits at 125 ms. The clock runs at 1/32 speed.
-- On the storage page, follow a write, pause it and select active memory. The third layer should light up. The walkthrough shows the order of steps. Its pacing does not measure write latency.
-- Hover over either timeline to inspect that instant in both requests. Move away to restore the clock. Hover over a storage layer or its description to preview the stage. Click or tap to keep the stage selected. A running walkthrough should resume when the pointer leaves a preview.
-- Enable reduced motion. The slider and storage steps should still work by hand, with automatic playback controls hidden.
+- On the storage page, select request 9. Its twelve queries should align with twelve short marks. Request 10 has one query and a retry at 125 ms.
+- Switch from Before flush to On disk to Offline archive. The selected trace ID and duration stay fixed. The command under the chart adds `--archive` for offline reads.
+- Hover over either timeline to inspect that instant in both requests. Move away to restore the clock. Hover over a request to preview it. Click or tap to keep it selected. Escape restores the last selection.
+- Enable reduced motion. The slider and request selector should still work by hand, with automatic playback controls hidden.
 
 ## Check the examples
 
-- [checkout.json](checkout.json) and [slow-query.json](slow-query.json) record the repeated queries and slow query with their respective baselines. Run the [checkout demo](https://github.com/pranav718/sabi/blob/ccab164/docs/checkout-demo.md) to verify the span timings. Trace and span IDs change on each run.
+- [recording.json](recording.json) contains ten synthetic checkouts in start order. The eighth request is the 29 ms reference for both comparisons. The ninth includes a warning on the root span. The tenth includes a retry on the query span. Run the [checkout demo](https://github.com/pranav718/sabi/blob/ccab164/docs/checkout-demo.md) to verify the span timings. Trace and span IDs change on each run.
 - [public/reports](public/reports) contains the five original replay reports in run order. Follow the reproduction steps on `/benchmarks/` to collect a new set. Check the revision, workload, sync mode and machine details before replacing the reports. If a run fails or its verified count differs from its accepted count, investigate before publishing the set.

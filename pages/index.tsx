@@ -1,9 +1,9 @@
 import type { PageConfig } from "next";
 import Checkout from "../checkout";
-import sample from "../checkout.json";
+import { repeatedSample } from "../recording";
 
 export const config: PageConfig = { unstable_runtimeJS: false };
 
 export default function Home() {
-  return <Checkout sample={sample} />;
+  return <Checkout sample={repeatedSample} />;
 }

@@ -1,8 +1,8 @@
-import type { Sample } from "./checkout";
+import type { Sample } from "./recording";
 
 export default function Comparison({ sample }: { sample: Sample }) {
   const { checkout, reference } = sample;
-  const retry = "retry" in sample ? sample.retry : null;
+  const retry = "retry" in checkout ? checkout.retry : null;
   const baselineCall = reference.calls[0];
   const sharedEnd = baselineCall.start + baselineCall.duration;
   const difference = checkout.duration - reference.duration;
@@ -98,12 +98,12 @@ export default function Comparison({ sample }: { sample: Sample }) {
             ))}
           </tbody>
         </table>
-        {"retry" in sample ? (
-          <pre>{`retry.attempt = ${sample.retry.attempt}\nretry.reason = ${sample.retry.reason}`}</pre>
+        {"retry" in checkout ? (
+          <pre>{`retry.attempt = ${checkout.retry.attempt}\nretry.reason = ${checkout.retry.reason}`}</pre>
         ) : (
           <>
-            <p>In the demo, the app logged this warning on the checkout span <code>{sample.rootId}</code>.</p>
-            <pre>WARN  {sample.warning}</pre>
+            <p>In the demo, the app logged this warning on the checkout span <code>{checkout.rootId}</code>.</p>
+            <pre>WARN  {checkout.warning}</pre>
           </>
         )}
       </details>

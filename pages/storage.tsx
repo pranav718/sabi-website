@@ -10,16 +10,16 @@ export default function Storage() {
   return (
     <>
       <Head>
-        <title>How Sabi stores a trace</title>
-        <meta name="description" content="Follow a checkout trace through Sabi’s write-ahead log, memory and local segments. Learn when you can query it and how to read an archive." />
+        <title>Find a checkout with the server off | Sabi</title>
+        <meta name="description" content="Find a recorded checkout in memory, on disk and in a local archive. See how to read the same trace after stopping Sabi." />
       </Head>
       <Header current="storage" />
       <main id="content">
         <section className="intro py-[clamp(30px,4vw,54px)]">
-          <h1 className="text-[clamp(38px,4.5vw,60px)] text-balance">How Sabi stores a <em>trace</em></h1>
+          <h1 className="text-[clamp(38px,4.5vw,60px)] text-balance">Find the same checkout with the <em>server off</em></h1>
           <div>
-            <p>You can find the <a href="/">slow checkout</a> before Sabi writes its first segment.
-              The server searches memory alongside the files on disk.</p>
+            <p>We recorded ten checkouts and looked up each one before and after stopping Sabi.
+              The <a href="#archive">local archive</a> returned the same spans and logs.</p>
           </div>
         </section>
         <StorageDiagram />
