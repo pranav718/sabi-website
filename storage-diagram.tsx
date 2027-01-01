@@ -1,122 +1,124 @@
-import { repeatedSample as sample } from "./recording";
+import { requests } from "./recording";
+import recording from "./recording.json";
 
-const stages = [
-  {
-    title: "OTLP receiver",
-    detail: `The app sends ${sample.checkout.calls.length + 1} spans and a warning to Sabi.`,
-    drawing: (
-      <>
-        <rect x="8" y="26" width="144" height="18" />
-        {sample.checkout.calls.map((call, i) => (
-          <rect key={call.id} x={16 + i * 11} y="56" width="9" height="20" fill={i ? "var(--color-rust)" : undefined} />
-        ))}
-        <path d="M16 98h63v6H16zM16 112h104v6H16zM16 126h84v6H16z" />
-      </>
-    ),
-  },
-  {
-    title: "Write-ahead log",
-    detail: "Sabi appends each batch to the log on disk.",
-    drawing: [100, 138, 76, 127, 114, 82, 136, 92].map((width, i) => (
-      <rect key={i} x="10" y={10 + 18 * i} width={width} height="10" />
-    )),
-  },
-  {
-    title: "Active memory",
-    detail: "You can now find the checkout by its trace ID.",
-    drawing: Array.from({ length: 6 }, (_, i) => (
-      <path key={i} transform={`translate(10 ${10 + i * 24})`} d="M0 0h29v19H0zM34 0h66v19H34zM105 0h35v19h-35z" />
-    )),
-  },
-  {
-    title: "Local segments",
-    detail: "Sabi flushes rows to disk in compressed columns.",
-    drawing: (
-      <>
-        <path d="M10 10h20v140H10zM36 10h40v140H36zM82 10h27v140H82zM115 10h35v140h-35z" />
-        <path d="M10 35h20m-20 36h20m-20 46h20M36 73h40m-40 47h40M82 94h27M115 38h35m-35 64h35m-35 29h35"
-          stroke="var(--color-paper)" strokeWidth="5" />
-      </>
-    ),
-  },
-  {
-    title: "Optional archive",
-    detail: "If configured, Sabi moves older segments to a directory or S3.",
-    drawing: [0, 1, 2, 3].map(i => (
-      <g key={i} transform={`translate(${10 + i % 2 * 74} ${10 + Math.floor(i / 2) * 74})`}>
-        <path d="M0 0h66v66H0zM5 5v56h56V5z" fillRule="evenodd" />
-        <path d="M14 17h38v6H14zM14 30h27v6H14z" />
-      </g>
-    )),
-  },
-];
+const initial = requests.indexOf(recording.repeated);
+const total = requests.reduce((sum, trace) => sum + trace.calls.length + 1, 0);
+const scale = Math.max(...requests.map(trace => trace.duration));
+const ticks = Array.from({ length: 6 }, (_, i) => scale * i / 5);
+const x = (ms: number) => ms * 1000 / scale;
+type Request = typeof requests[number];
 
-function WriteLayers() {
+const weights = requests.map(trace => Math.ceil((trace.calls.length + 1) / 5));
+const unit = 1000 / weights.reduce((sum, weight) => sum + weight);
+const marks = requests.map((trace, i) => {
+  const left = weights.slice(0, i).reduce((sum, weight) => sum + weight, 0) * unit;
+  const center = left + weights[i] * unit / 2;
+  return Array.from({ length: trace.calls.length + 1 }, (_, j) => center + (j - trace.calls.length / 2) * 13);
+});
+
+function Connections({ trace, index }: { trace: Request; index: number }) {
+  function wire(i: number, end: number, bottom: number) {
+    const from = marks[index][i];
+    return (
+      <path d={`M${from} 22 C${from} 92 ${end} 80 ${end} ${bottom}`} pathLength="1"
+        className={i ? "stroke-rust" : "stroke-teal"} style={{ animationDelay: i * 13 + "ms" }} />
+    );
+  }
+
   return (
-    <svg className="layers m-auto w-full max-w-[425px] max-[741px]:mb-5 max-[741px]:max-w-[300px]" viewBox="0 0 460 512" aria-hidden="true">
-      <defs>
-        <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
-          <path d="M0 5 5 0" stroke="currentColor" strokeWidth="1.4" />
-        </pattern>
-      </defs>
-      <path d="M24 52v300M62 52v400m320-400v400" stroke="var(--color-rule)" strokeDasharray="3 4" />
-      <path d="M24 352v100" stroke="var(--color-rust)" strokeDasharray="3 5" />
-      {stages.map(({ title, drawing }, i) => (
-        <g key={title} className="layer font-mono text-base leading-[normal] text-teal last-of-type:text-rust" transform={`translate(0 ${52 + i * 100})`}>
-          <rect x="12" y="-45" width="438" height="100" fill="transparent" />
-          <path d="M24 0h38m320 0h36" stroke="currentColor" />
-          <circle cx="24" r="4" fill="var(--color-paper)" stroke="currentColor" strokeWidth="2" />
-          <text x="428" y="5" fill="currentColor">0{i + 1}</text>
-          <g stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-            <path fill="var(--color-paper)" d="M62 0 222-40 382 0v10L222 50 62 10Z" />
-            <path fill="url(#hatch)" d="M62 0 222 40v10L62 10Z" />
-            <path fill="currentColor" d="M222 40 382 0v10L222 50Z" />
-          </g>
-          <g className="records" transform="matrix(1 .25 -1 .25 222 -40)" fill="currentColor">
-            {drawing}
-          </g>
-        </g>
+    <g data-trace={trace.id} className={index === initial ? "" : "hidden"}>
+      <g className="threads" fill="none">
+        {wire(0, 1, 195)}
+        {trace.calls.map((call, i) => (
+          <g key={call.id}>{wire(i + 1, x(call.start + call.duration / 2), 150)}</g>
+        ))}
+      </g>
+      {trace.calls.map(call => (
+        <rect key={call.id} x={x(call.start)} width={x(call.duration)} y="150" height="26"
+          className="fill-rust stroke-paper" />
       ))}
-      <circle className="packet pointer-events-none fill-ink stroke-paper stroke-2 opacity-0" cx="24" r="7" />
-    </svg>
+      <path d={`M1 187 V199 H${x(trace.duration) - 1} V187`} className="fill-none stroke-teal stroke-2" />
+      {trace === recording.repeated && (
+        <g transform={`translate(${x(recording.repeated.warningTime)} 199)`} className="fill-ink stroke-ink">
+          <path d="M0 0v-20" />
+          <circle cy="-20" r="4" />
+        </g>
+      )}
+      {trace === recording.slow && (
+        <g transform={`translate(${x(recording.slow.retry.time)} 150)`} className="fill-ink stroke-ink">
+          <path d="M0 -8v40" className="stroke-2" />
+          <path d="M0 -16l7 7-7 7-7-7Z" />
+        </g>
+      )}
+    </g>
+  );
+}
+
+function Result({ trace, index }: { trace: Request; index: number }) {
+  return (
+    <div data-result={trace.id} hidden={index !== initial}>
+      <div className="flex items-baseline justify-between gap-2">
+        <code className="font-semibold">POST /checkout</code>
+        <strong className="font-serif text-[28px] font-medium tracking-[-.045em] text-teal">{trace.duration} ms</strong>
+      </div>
+      <p className="mt-1 text-base">
+        {trace === recording.repeated
+          ? <>Twelve 9 ms queries ran in sequence. The app logged a possible N+1 on the root span at {recording.repeated.warningTime} ms.</>
+          : trace === recording.slow
+            ? <>One {trace.calls[0].duration} ms query. The retry at {recording.slow.retry.time} ms records a connection pool wait. Its duration is unknown.</>
+            : <>One {trace.calls[0].duration} ms query, with 10 ms of work on either side.
+                {trace === recording.reference && " Sabi chose this checkout as the reference."}</>}
+      </p>
+    </div>
   );
 }
 
 export default function StorageDiagram() {
   return (
-    <figure className="storage border-ink border-b-0">
-      <figcaption className="flex-row flex-wrap items-center max-lg:gap-2 max-[381px]:grid max-[381px]:gap-2.5">
-        <div className="flex items-baseline gap-5 max-lg:grid max-lg:gap-0 max-[741px]:flex-1">
-          <code>POST /checkout</code>
-          <span role="status">{sample.checkout.calls.length + 1} spans · 1 warning · {sample.checkout.duration} ms</span>
-        </div>
-        <button className="follow w-[146px] px-3.5 max-lg:w-[130px] max-lg:px-2" hidden>Follow a write</button>
+    <figure id="lookup" className="storage border-ink border-b-0 pb-8">
+      <figcaption className="flex-row items-center justify-between gap-1 py-3">
+        <span>{requests.length} checkouts · {total} spans</span>
+        <span data-controls hidden>Pick a request ↓</span>
       </figcaption>
-      <div className="write-path grid grid-cols-[43%_1fr] items-center gap-[8%] pt-1 pb-7.5 max-lg:gap-[4%] max-[741px]:block max-[741px]:pb-4">
-        <WriteLayers />
-        <ol>
-          {stages.map(({ title, detail }) => (
-            <li key={title} className="not-first:border-t not-first:border-rule">
-              <button disabled
-                className="grid min-h-[92px] w-full grid-cols-[44px_1fr] content-center py-3 text-left text-base text-muted disabled:cursor-text
-                  max-[741px]:min-h-0 max-[741px]:grid-cols-[36px_1fr]">
-                <strong className="font-serif text-[23px] leading-7.5 font-medium tracking-[-.035em] max-[741px]:text-xl/7.5">{title}</strong>
-                {detail}
-              </button>
-            </li>
+      <div className="relative">
+        <svg viewBox="0 0 1000 212" preserveAspectRatio="none" aria-hidden="true"
+          className="h-[clamp(190px,22vw,240px)] w-full overflow-visible">
+          {ticks.map(t => <path key={t} d={`M${x(t)} 138v74`} className="stroke-rule" strokeDasharray="2 3" />)}
+          {marks.map((positions, i) => (
+            <g key={requests[i].id} data-marks="" className={i === initial ? "lit" : ""}>
+              {positions.map((position, j) => (
+                <rect key={position} x={position - 4.5} y={j ? 11 : 6} width="9" height={j ? 22 : 32} />
+              ))}
+            </g>
           ))}
-        </ol>
+          {requests.map((trace, i) => <Connections key={trace.id} trace={trace} index={i} />)}
+        </svg>
+        <div className="requests absolute inset-x-0 top-0 flex" role="group" aria-label="Recorded checkouts" data-controls hidden>
+          {requests.map((trace, i) => (
+            <button key={trace.id} className="h-11" style={{ flex: weights[i] }} aria-pressed={i === initial}
+              aria-label={`Checkout ${i + 1}, ${trace.duration} ms, ${trace.calls.length + 1} spans`} />
+          ))}
+        </div>
       </div>
-      <dl className="read-paths border-t border-rule py-4 max-[741px]:text-base">
-        <div>
-          <dt className="font-semibold text-teal">Through the server</dt>
-          <dd>Memory, local segments and any configured archive</dd>
+      <div className="mt-1 flex justify-between text-sm text-muted max-xs:text-xs" aria-hidden="true">
+        {ticks.map(t => <span key={t} className="flex w-0 justify-center whitespace-nowrap first:justify-start last:justify-end">
+          {t}{t === scale && " ms"}
+        </span>)}
+      </div>
+      <div className="mt-3 mb-2 flex flex-wrap items-center justify-between gap-x-4 border-b border-rule py-1 text-caption">
+        <div className="flex gap-5 font-medium">
+          <span className="flex items-center gap-2 text-teal"><span className="h-2 w-5 border-2 border-t-0" />Checkout</span>
+          <span className="flex items-center gap-2 text-rust"><span className="h-3 w-5 bg-current" />SELECT order</span>
         </div>
-        <div>
-          <dt className="font-semibold text-rust">With <code>--archive</code></dt>
-          <dd>Archived segments only, even when the server is offline</dd>
+        <div className="ml-auto flex items-center gap-1" data-controls hidden>
+          <button className="size-11 text-2xl" data-step="-1" aria-label="Previous checkout">←</button>
+          <span>Request <b data-number="">{initial + 1}</b> of {requests.length}</span>
+          <button className="size-11 text-2xl" data-step="1" aria-label="Next checkout">→</button>
         </div>
-      </dl>
+      </div>
+      <div role="status" aria-atomic="true">
+        {requests.map((trace, i) => <Result key={trace.id} trace={trace} index={i} />)}
+      </div>
     </figure>
   );
 }
