@@ -1,4 +1,4 @@
-import sample from "./checkout.json";
+import recording from "./recording.json";
 import { Guide, Step } from "./guide";
 import { Commands } from "./layout";
 
@@ -48,7 +48,7 @@ sabi run --out bin/after.json \\
           <Commands label="Terminal 2 · Compare calls">{`sabi check bin/before.json \\
   bin/after.json \\
   --fail-on extra-calls`}</Commands>
-          <samp>{sample.check}</samp>
+          <samp>{recording.check}</samp>
         </Step>
       )}
     </Guide>

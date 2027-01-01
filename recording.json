@@ -1,0 +1,190 @@
+{
+  "revision": "ccab164",
+  "windowMinutes": 15,
+  "segmentBytes": 4856,
+  "earlier": [
+    {
+      "id": "b9c1217ccb5aaadd585d1ec540d7c3d4",
+      "rootId": "5a4634e766b6f741",
+      "duration": 28,
+      "calls": [
+        {
+          "id": "338755e6c307cca6",
+          "start": 10,
+          "duration": 8
+        }
+      ]
+    },
+    {
+      "id": "f65d9a74c1d4015ced7e787645e817f0",
+      "rootId": "8d8e1888d334aafe",
+      "duration": 29,
+      "calls": [
+        {
+          "id": "98fffc6a5699e0b0",
+          "start": 10,
+          "duration": 9
+        }
+      ]
+    },
+    {
+      "id": "9d649ea4d823b56a07da5a44d2e7fea9",
+      "rootId": "31dd5f3fa31ef057",
+      "duration": 27,
+      "calls": [
+        {
+          "id": "855516c4b6fe5e99",
+          "start": 10,
+          "duration": 7
+        }
+      ]
+    },
+    {
+      "id": "f76993b468426d7abe166e1d748d6cdd",
+      "rootId": "755bdd2359d1ce44",
+      "duration": 30,
+      "calls": [
+        {
+          "id": "a7881a07bcb635ac",
+          "start": 10,
+          "duration": 10
+        }
+      ]
+    },
+    {
+      "id": "a47549870e2ec5b3fe28a92bd015e9d9",
+      "rootId": "8e550dce341b400a",
+      "duration": 29,
+      "calls": [
+        {
+          "id": "2da27785d863a4ae",
+          "start": 10,
+          "duration": 9
+        }
+      ]
+    },
+    {
+      "id": "40a28d9402bd7a5f15da230956583daf",
+      "rootId": "80bffb0c360f7d0e",
+      "duration": 31,
+      "calls": [
+        {
+          "id": "7f183212a7b063c7",
+          "start": 10,
+          "duration": 11
+        }
+      ]
+    },
+    {
+      "id": "f24672447e37baaf6b3c137178307b8b",
+      "rootId": "b2c2987b1a1b76e3",
+      "duration": 28,
+      "calls": [
+        {
+          "id": "039459d8e2830e2d",
+          "start": 10,
+          "duration": 8
+        }
+      ]
+    }
+  ],
+  "reference": {
+    "id": "3ca1e171e61a86bd6cfb5f83564a4991",
+    "rootId": "d177f11b615caa43",
+    "duration": 29,
+    "calls": [
+      {
+        "id": "3dfc10fd8a99b2ea",
+        "start": 10,
+        "duration": 9
+      }
+    ]
+  },
+  "repeated": {
+    "id": "fab44e906d06a4c7cd497efb71e74613",
+    "rootId": "6177d431bf4e6308",
+    "duration": 128,
+    "calls": [
+      {
+        "id": "04d368ee015fc0cc",
+        "start": 10,
+        "duration": 9
+      },
+      {
+        "id": "c595e4fdd3d4dfd9",
+        "start": 19,
+        "duration": 9
+      },
+      {
+        "id": "8a69c4025b42f882",
+        "start": 28,
+        "duration": 9
+      },
+      {
+        "id": "faacb15af845ba16",
+        "start": 37,
+        "duration": 9
+      },
+      {
+        "id": "9e94acc28f87826e",
+        "start": 46,
+        "duration": 9
+      },
+      {
+        "id": "664a8c23a8183bb7",
+        "start": 55,
+        "duration": 9
+      },
+      {
+        "id": "a5abc818f50ab2ec",
+        "start": 64,
+        "duration": 9
+      },
+      {
+        "id": "e7a3d4779785d907",
+        "start": 73,
+        "duration": 9
+      },
+      {
+        "id": "0c823c84e0172bc2",
+        "start": 82,
+        "duration": 9
+      },
+      {
+        "id": "502d8d20eca55324",
+        "start": 91,
+        "duration": 9
+      },
+      {
+        "id": "23106a0d094d50c2",
+        "start": 100,
+        "duration": 9
+      },
+      {
+        "id": "5110483cae511175",
+        "start": 109,
+        "duration": 9
+      }
+    ],
+    "warning": "checkout executed 12 SELECT order queries (possible N+1)",
+    "warningTime": 126
+  },
+  "slow": {
+    "id": "61495569960a9bfea0b91606dde2f659",
+    "rootId": "78a974e31cf034e2",
+    "duration": 250,
+    "calls": [
+      {
+        "id": "4e995ec439e994a7",
+        "start": 10,
+        "duration": 230
+      }
+    ],
+    "retry": {
+      "time": 125,
+      "attempt": 1,
+      "reason": "connection_pool_wait"
+    }
+  },
+  "check": "11 extra calls, 0 new errors, 0 missing operations"
+}

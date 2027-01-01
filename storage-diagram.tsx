@@ -1,4 +1,4 @@
-import sample from "./checkout.json";
+import { repeatedSample as sample } from "./recording";
 
 const stages = [
   {

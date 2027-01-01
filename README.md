@@ -32,5 +32,5 @@ Check each route with a direct reload. Copy a command and check that the termina
 
 ## Check the examples
 
-- [checkout.json](checkout.json) and [slow-query.json](slow-query.json) record the repeated queries and slow query with their respective baselines. Run the [checkout demo](https://github.com/pranav718/sabi/blob/ccab164/docs/checkout-demo.md) to verify the span timings. Trace and span IDs change on each run.
+- [recording.json](recording.json) contains ten synthetic checkouts in start order. The eighth request is the 29 ms reference for both comparisons. The ninth includes a warning on the root span. The tenth includes a retry on the query span. Run the [checkout demo](https://github.com/pranav718/sabi/blob/ccab164/docs/checkout-demo.md) to verify the span timings. Trace and span IDs change on each run.
 - [public/reports](public/reports) contains the five original replay reports in run order. Follow the reproduction steps on `/benchmarks/` to collect a new set. Check the revision, workload, sync mode and machine details before replacing the reports. If a run fails or its verified count differs from its accepted count, investigate before publishing the set.

@@ -1,15 +1,12 @@
 import Head from "next/head";
-import type repeated from "./checkout.json";
-import type slow from "./slow-query.json";
+import type { Sample } from "./recording";
 import Demo from "./demo";
 import Comparison from "./comparison";
 import { Footer, Header } from "./layout";
 
-export type Sample = typeof repeated | typeof slow;
-
 export default function Checkout({ sample }: { sample: Sample }) {
   const { checkout, reference } = sample;
-  const single = "retry" in sample;
+  const single = "retry" in checkout;
   return (
     <>
       <Head>
