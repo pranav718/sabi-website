@@ -20,8 +20,8 @@ function Connections({ trace, index }: { trace: Request; index: number }) {
   function wire(i: number, end: number, bottom: number) {
     const from = marks[index][i];
     return (
-      <path d={`M${from} 22 C${from} 92 ${end} 80 ${end} ${bottom}`} pathLength="1"
-        className={i ? "stroke-rust" : "stroke-teal"} style={{ animationDelay: i * 13 + "ms" }} />
+      <path data-span={trace.calls[i - 1]?.id} d={`M${from} 22 C${from} 92 ${end} 80 ${end} ${bottom}`} pathLength="1"
+        className={i ? "stroke-rust" : "stroke-teal"} />
     );
   }
 
@@ -34,7 +34,7 @@ function Connections({ trace, index }: { trace: Request; index: number }) {
         ))}
       </g>
       {trace.calls.map(call => (
-        <rect key={call.id} x={x(call.start)} width={x(call.duration)} y="150" height="26"
+        <rect key={call.id} data-call={call.id} x={x(call.start)} width={x(call.duration)} y="150" height="26"
           className="fill-rust stroke-paper" />
       ))}
       <path d={`M1 187 V199 H${x(trace.duration) - 1} V187`} className="fill-none stroke-teal stroke-2" />
@@ -55,6 +55,7 @@ function Connections({ trace, index }: { trace: Request; index: number }) {
 }
 
 function Result({ trace, index }: { trace: Request; index: number }) {
+  const comparison = trace === recording.repeated ? "/" : trace === recording.slow ? "/slow-query/" : null;
   return (
     <div data-result={trace.id} hidden={index !== initial}>
       <div className="flex items-baseline justify-between gap-2">
@@ -69,6 +70,11 @@ function Result({ trace, index }: { trace: Request; index: number }) {
             : <>One {trace.calls[0].duration} ms query, with 10 ms of work on either side.
                 {trace === recording.reference && " Sabi chose this checkout as the reference."}</>}
       </p>
+      {comparison && (
+        <a className="inline-flex min-h-11 items-center text-base font-medium" href={`${comparison}#comparison`}>
+          Compare with the baseline →
+        </a>
+      )}
     </div>
   );
 }
@@ -87,7 +93,7 @@ export default function StorageDiagram() {
           <div className="source-notes text-base text-muted" aria-live="polite">
             <p><strong>Before flush. </strong>Sabi found the spans in memory. The write-ahead log was on disk, but there were no segments yet.</p>
             <p><strong>On disk. </strong>Sabi wrote {total} spans and one log to a single {recording.segmentBytes.toLocaleString("en-US")}-byte segment. The server found the trace there.</p>
-            <p><strong>Offline archive. </strong>We stopped the server after Sabi archived the segment. The CLI read it directly with <code>--archive</code>.</p>
+            <p><strong>Offline archive. </strong>We stopped the server after Sabi archived the segment. The CLI read it directly with <code className="whitespace-nowrap">--archive</code>.</p>
           </div>
         </div>
         <div className="min-w-0">
@@ -102,7 +108,7 @@ export default function StorageDiagram() {
               {marks.map((positions, i) => (
                 <g key={requests[i].id} data-marks="" className={i === initial ? "lit" : ""}>
                   {positions.map((position, j) => (
-                    <rect key={position} x={position - 4.5} y={j ? 11 : 6} width="9" height={j ? 22 : 32} />
+                    <rect key={position} data-span={requests[i].calls[j - 1]?.id} x={position - 4.5} y={j ? 11 : 6} width="9" height={j ? 22 : 32} />
                   ))}
                 </g>
               ))}

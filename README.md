@@ -26,6 +26,8 @@ Check each route with a direct reload. Copy a command and check that the termina
 ## Check the animations
 
 - Replay the checkout and pause it. Focus the slider and use the arrow keys to reach 19 ms. The second query starts at that point. The baseline request finishes at 29 ms. On the slow query page, the retry marker sits at 125 ms. The clock runs at 1/32 speed.
+- Select Show difference. The striped interval should cover 10 to 19 ms on both pages. The remaining queries add 99 ms in the first case and the longer query adds 221 ms in the second.
+- Select call 7, follow Find in storage and switch to Offline archive. The seventh query should stay marked. Follow Back to call 7 and check that the same span is selected. From the slow query example, Find in storage should instead select request 10.
 - On the storage page, select request 9. Its twelve queries should align with twelve short marks. Request 10 has one query and a retry at 125 ms.
 - Switch from Before flush to On disk to Offline archive. The selected trace ID and duration stay fixed. The command under the chart adds `--archive` for offline reads.
 - Hover over either timeline to inspect that instant in both requests. Move away to restore the clock. Hover over a request to preview it. Click or tap to keep it selected. Escape restores the last selection.
