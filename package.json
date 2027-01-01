@@ -2,8 +2,9 @@
   "name": "sabi-website",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build"
+    "browser": "tsc -p tsconfig.browser.json",
+    "dev": "npm run browser && next dev",
+    "build": "npm run browser && next build"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "6.0.1",
