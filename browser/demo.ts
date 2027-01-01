@@ -48,6 +48,29 @@ for (const block of document.querySelectorAll(".commands")) {
   });
 }
 
+const tools = document.querySelector<HTMLElement>(".comparison-tools");
+if (tools) {
+  const toggle = tools.querySelector("button")!;
+  const annotation = tools.querySelector<HTMLElement>("[role=status]")!;
+  const overlap = document.querySelector<HTMLElement>(".overlap")!;
+  const baseline = document.querySelector<HTMLElement>(".request .call")!;
+  const [summary, equation] = document.querySelectorAll<HTMLElement>(".bracket span");
+  toggle.addEventListener("click", () => {
+    const enabled = overlap.hidden;
+    toggle.setAttribute("aria-pressed", String(enabled));
+    summary.hidden = enabled;
+    annotation.hidden = equation.hidden = overlap.hidden = !enabled;
+    for (const animation of overlap.getAnimations()) animation.cancel();
+    if (enabled && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const delta = baseline.getBoundingClientRect().top - overlap.getBoundingClientRect().top;
+      overlap.animate([{ transform: `translateY(${delta}px)` }, { transform: "none" }], {
+        duration: 340, easing: "ease-out",
+      });
+    }
+  });
+  tools.hidden = false;
+}
+
 const playback = document.querySelector<HTMLElement>(".playback");
 if (playback && timing) {
   const readout = timing;

@@ -9,7 +9,7 @@ export default function Comparison({ sample }: { sample: Sample }) {
   const percent = (ms: number) => (100 * ms / checkout.duration) + "%";
 
   return (
-    <figure className="comparison border-ink">
+    <figure id="comparison" className="comparison scroll-mt-4 border-ink">
       <figcaption className="flex-row items-center gap-3 py-3.5 short:py-2.5 max-sm:text-sm">
         <div className="flex items-baseline gap-5 max-md:grid max-md:gap-0.5">
           <code className="max-md:text-base">POST /checkout</code>
@@ -52,6 +52,10 @@ export default function Comparison({ sample }: { sample: Sample }) {
                   )}
                 </div>
               ))}
+              {trace === checkout && (
+                <span className="overlap" aria-hidden="true" hidden
+                  style={{ left: percent(baselineCall.start), width: percent(baselineCall.duration) }} />
+              )}
               {retry && trace === checkout && (
                 <span className="retry absolute bottom-0 h-full w-0.5 -translate-x-1/2 bg-ink ring-1 ring-paper" aria-hidden="true" style={{ left: percent(retry.time) }} />
               )}
@@ -63,8 +67,23 @@ export default function Comparison({ sample }: { sample: Sample }) {
           marginLeft: percent(sharedEnd),
           width: percent(difference),
         }}>
-          {retry ? "Longer query" : `${checkout.calls.length - reference.calls.length} extra calls`} · +{difference} ms
+          <span>{retry ? "Longer query" : `${checkout.calls.length - reference.calls.length} extra calls`} · +{difference} ms</span>
+          <span hidden>{retry
+            ? `${checkout.calls[0].duration} ms − ${baselineCall.duration} ms`
+            : `${checkout.calls.length - reference.calls.length} × ${baselineCall.duration} ms`} = {difference} ms</span>
         </div>
+      </div>
+      <div hidden className="comparison-tools flex flex-wrap items-center justify-between gap-x-2 border-t border-rule text-base font-medium max-sm:text-sm">
+        <button type="button" className="flex min-h-11 items-center gap-2 aria-pressed:text-teal focus-visible:-outline-offset-2" aria-pressed="false">
+          <svg width="20" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <path d="M1 2h8v4H1zM1 10h18v4H1z" />
+          </svg>
+          Show difference
+        </button>
+        <span role="status" hidden className="basis-full pb-3 font-normal text-muted">
+          The stripes show the {baselineCall.duration} ms baseline.
+          {retry ? " The rest of the bar shows how much longer the query took." : " The next eleven calls ran one after another."}
+        </span>
       </div>
       <details>
         <summary className="flex items-center short:py-3 max-sm:grid max-sm:grid-cols-[auto_1fr] max-sm:py-3">

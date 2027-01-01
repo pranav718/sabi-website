@@ -121,6 +121,12 @@
     @apply absolute bottom-0 grid h-8 place-items-center border-r-2 border-paper bg-teal text-sm font-book text-paper;
     @apply max-md:h-[27px] max-md:border-r max-md:text-[12px];
   }
+  .overlap {
+    @apply pointer-events-none absolute bottom-0 h-8 border-r-2 border-paper max-md:h-[27px] max-md:border-r;
+    background: repeating-linear-gradient(120deg, var(--color-teal) 0 4px, var(--color-paper) 4px 6px);
+  }
+  .plot:has(.root + .call :checked) .overlap { @apply outline-2 outline-ink; }
+  .comparison-tools button[aria-pressed="true"] { @apply underline underline-offset-4; }
   .call + .call, .call.slow { @apply bg-rust; }
   .call:has(input:hover), .call:has(:checked) { @apply bg-ink; }
   .call:has(:focus-visible) { @apply z-1 outline-3 outline-offset-1 outline-focus; }
