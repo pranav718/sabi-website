@@ -61,7 +61,7 @@ stages.forEach((stage, index) => {
     });
     target.addEventListener("pointerleave", clearPreview);
     target.addEventListener("click", () => {
-      current = current === index ? -1 : index;
+      current = !playing && current === index ? -1 : index;
       pauseWalk();
     });
   }
