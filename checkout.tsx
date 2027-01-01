@@ -25,11 +25,13 @@ export default function Checkout({ sample }: { sample: Sample }) {
             <a href="/" aria-current={single ? undefined : "page"}>Repeated queries</a>
             <a href="/slow-query/" aria-current={single ? "page" : undefined}>Slow query</a>
           </nav>
-          <h1 className="text-[clamp(40px,4.9vw,64px)] max-md:mx-auto max-md:text-[clamp(35px,9.6vw,54px)]">Why did checkout take <em>{checkout.duration - reference.duration} ms</em> longer?</h1>
+          <h1 className="text-[clamp(40px,4.9vw,64px)] max-md:mx-auto max-md:text-[clamp(35px,9.6vw,54px)]">
+            Why did checkout take <em>{checkout.duration - reference.duration} ms</em> longer?
+          </h1>
           <p className="mt-4 text-[clamp(18px,1.75vw,23px)] short:mt-2.5 max-md:mt-3">
             {single
-              ? `One query took ${checkout.calls[0].duration} ms instead of ${reference.calls[0].duration} ms.`
-              : `The same ${checkout.calls[0].duration} ms query ran ${checkout.calls.length} times instead of once.`}
+              ? <>One query took {checkout.calls[0].duration} ms instead of {reference.calls[0].duration} ms.</>
+              : <>The same {checkout.calls[0].duration} ms query ran {checkout.calls.length} times instead of once.</>}
           </p>
         </section>
         <Comparison sample={sample} />
