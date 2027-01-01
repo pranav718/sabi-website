@@ -27,6 +27,7 @@ Check each route with a direct reload. Copy a command and check that the termina
 
 - Replay the checkout and pause it. Focus the slider and use the arrow keys to reach 19 ms. The second query starts at that point. The baseline request finishes at 29 ms. On the slow query page, the retry marker sits at 125 ms. The clock runs at 1/32 speed.
 - On the storage page, select request 9. Its twelve queries should align with twelve short marks. Request 10 has one query and a retry at 125 ms.
+- Switch from Before flush to On disk to Offline archive. The selected trace ID and duration stay fixed. The command under the chart adds `--archive` for offline reads.
 - Hover over either timeline to inspect that instant in both requests. Move away to restore the clock. Hover over a request to preview it. Click or tap to keep it selected. Escape restores the last selection.
 - Enable reduced motion. The slider and request selector should still work by hand, with automatic playback controls hidden.
 

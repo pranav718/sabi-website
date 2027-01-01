@@ -159,6 +159,17 @@
 }
 
 @layer components {
+  .sources { @apply pt-2 lg:pt-0; }
+  .sources button {
+    @apply min-h-11 border-b-2 border-transparent text-base font-medium text-muted max-xs:text-sm disabled:hidden;
+    @apply lg:block lg:w-full lg:border-b-0 lg:border-l-2 lg:py-3 lg:pl-4 lg:text-left lg:text-lg;
+  }
+  .sources button[aria-pressed="true"] { @apply border-teal text-teal lg:bg-selected; }
+  .sources button:enabled:hover { @apply text-ink; }
+  .source-notes { @apply mt-3 text-pretty lg:mt-5; }
+  .source-notes p + p { @apply mt-2; }
+  .sources:has(:enabled) strong { @apply hidden; }
+  .sources:has(:enabled) .source-notes p { @apply mt-0; }
   .storage svg * { vector-effect: non-scaling-stroke; }
   .storage [data-marks] { @apply fill-muted opacity-50; }
   .storage .lit { @apply fill-rust opacity-100; }

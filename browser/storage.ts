@@ -6,6 +6,10 @@ const marks = figure.querySelectorAll<SVGGElement>("[data-marks]");
 const traces = figure.querySelectorAll<SVGGElement>("[data-trace]");
 const results = figure.querySelectorAll<HTMLElement>("[data-result]");
 const number = figure.querySelector("[data-number]")!;
+const traceId = figure.querySelector("[data-id]")!;
+const sources = figure.querySelectorAll<HTMLButtonElement>(".sources button");
+const notes = figure.querySelectorAll<HTMLElement>(".source-notes p");
+const archiveFlag = figure.querySelector<HTMLElement>("[data-flag]")!;
 let selected = Array.from(choices).findIndex(button => button.getAttribute("aria-pressed") === "true");
 
 function show(index: number, animate = false) {
@@ -16,6 +20,7 @@ function show(index: number, animate = false) {
     traces[i].classList.toggle("hidden", index !== i);
     results[i].hidden = index !== i;
   });
+  traceId.textContent = traces[index].dataset.trace!;
   number.textContent = String(index + 1);
 }
 
@@ -42,7 +47,7 @@ for (const button of figure.querySelectorAll<HTMLButtonElement>("[data-step]")) 
 }
 
 function restore() {
-  show(selected);
+  if (results[selected].hidden) show(selected);
 }
 
 figure.querySelector(".requests")!.addEventListener("pointerleave", restore);
@@ -51,3 +56,21 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") restore();
 });
 for (const control of figure.querySelectorAll<HTMLElement>("[data-controls]")) control.hidden = false;
+
+function setSource(index: number) {
+  sources.forEach((source, i) => {
+    source.setAttribute("aria-pressed", String(index === i));
+    notes[i].hidden = index !== i;
+  });
+  archiveFlag.hidden = index !== 2;
+}
+
+sources.forEach((source, i) => {
+  source.disabled = false;
+  source.addEventListener("click", () => {
+    setSource(i);
+    show(selected, true);
+    traces[selected].getAnimations({ subtree: true }).forEach(animation => animation.currentTime = 0);
+  });
+});
+setSource(0);
