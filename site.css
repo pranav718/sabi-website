@@ -185,6 +185,10 @@
   .requests button:hover { @apply bg-teal/5; }
 }
 
+.storage .selected-call { @apply fill-ink stroke-ink stroke-2; }
+.storage .lit .selected-span { @apply fill-ink; }
+.storage .threads .selected-span { @apply stroke-ink stroke-[3px]; }
+
 @media (prefers-reduced-motion: no-preference) {
   .storage.draw .threads path {
     stroke-dasharray: 1;

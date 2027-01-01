@@ -80,6 +80,8 @@ export default function Comparison({ sample }: { sample: Sample }) {
           </svg>
           Show difference
         </button>
+        <a data-lookup="" className="inline-flex min-h-11 items-center gap-1"
+          href={`/storage/?trace=${checkout.id}#lookup`}>Find in storage <span aria-hidden="true">→</span></a>
         <span role="status" hidden className="basis-full pb-3 font-normal text-muted">
           The stripes show the {baselineCall.duration} ms baseline.
           {retry ? " The rest of the bar shows how much longer the query took." : " The next eleven calls ran one after another."}

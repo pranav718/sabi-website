@@ -1,6 +1,7 @@
 const calls = document.querySelectorAll<HTMLInputElement>('input[name="query"]');
 const rows = document.querySelectorAll<HTMLButtonElement>("button[data-span]");
 const timing = document.querySelector(".comparison summary [role=status]");
+const lookup = document.querySelector<HTMLAnchorElement>("[data-lookup]");
 const overview = timing?.textContent ?? "";
 
 function selectCall(id: string | null) {
@@ -10,6 +11,12 @@ function selectCall(id: string | null) {
     if (call.checked) timing.textContent = call.getAttribute("aria-label");
   }
   if (!id) timing.textContent = overview;
+  if (lookup) {
+    const url = new URL(lookup.href);
+    if (id) url.searchParams.set("span", id);
+    else url.searchParams.delete("span");
+    lookup.href = url.href;
+  }
   for (const row of rows) {
     row.setAttribute("aria-pressed", String(row.dataset.span === id));
   }
@@ -27,6 +34,9 @@ for (const row of rows) {
     selectCall(row.getAttribute("aria-pressed") === "true" ? null : row.dataset.span!);
   });
 }
+
+const span = new URLSearchParams(location.search).get("span");
+if (Array.from(calls).some(call => call.value === span)) selectCall(span);
 
 for (const block of document.querySelectorAll(".commands")) {
   const button = block.querySelector("button");

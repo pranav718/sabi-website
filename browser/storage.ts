@@ -10,7 +10,9 @@ const traceId = figure.querySelector("[data-id]")!;
 const sources = figure.querySelectorAll<HTMLButtonElement>(".sources button");
 const notes = figure.querySelectorAll<HTMLElement>(".source-notes p");
 const archiveFlag = figure.querySelector<HTMLElement>("[data-flag]")!;
-let selected = Array.from(choices).findIndex(button => button.getAttribute("aria-pressed") === "true");
+const query = new URLSearchParams(location.search);
+const requested = Array.from(traces).findIndex(trace => trace.dataset.trace === query.get("trace"));
+let selected = requested >= 0 ? requested : Array.from(choices).findIndex(button => button.getAttribute("aria-pressed") === "true");
 
 function show(index: number, animate = false) {
   figure.classList.toggle("draw", animate);
@@ -74,3 +76,20 @@ sources.forEach((source, i) => {
   });
 });
 setSource(0);
+
+if (requested >= 0) {
+  const calls = Array.from(traces[requested].querySelectorAll<SVGRectElement>("[data-call]"));
+  const index = calls.findIndex(call => call.dataset.call === query.get("span"));
+  const comparison = results[requested].querySelector("a");
+  if (comparison && index >= 0 && calls.length > 1) {
+    const url = new URL(comparison.href);
+    url.searchParams.set("span", calls[index].dataset.call!);
+    comparison.href = url.href;
+    comparison.textContent = `Back to call ${index + 1} →`;
+    calls[index].classList.add("selected-call");
+    for (const mark of figure.querySelectorAll<SVGElement>("[data-span]")) {
+      if (mark.dataset.span === calls[index].dataset.call) mark.classList.add("selected-span");
+    }
+  }
+  show(requested, true);
+}
