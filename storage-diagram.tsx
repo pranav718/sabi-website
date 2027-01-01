@@ -21,7 +21,7 @@ function Connections({ trace, index }: { trace: Request; index: number }) {
     const from = marks[index][i];
     return (
       <path data-span={trace.calls[i - 1]?.id} d={`M${from} 22 C${from} 92 ${end} 80 ${end} ${bottom}`} pathLength="1"
-        className={i ? "stroke-rust" : "stroke-teal"} style={{ animationDelay: i * 13 + "ms" }} />
+        className={i ? "stroke-rust" : "stroke-teal"} />
     );
   }
 

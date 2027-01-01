@@ -10,12 +10,19 @@ const traceId = figure.querySelector("[data-id]")!;
 const sources = figure.querySelectorAll<HTMLButtonElement>(".sources button");
 const notes = figure.querySelectorAll<HTMLElement>(".source-notes p");
 const archiveFlag = figure.querySelector<HTMLElement>("[data-flag]")!;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const query = new URLSearchParams(location.search);
 const requested = Array.from(traces).findIndex(trace => trace.dataset.trace === query.get("trace"));
 let selected = requested >= 0 ? requested : Array.from(choices).findIndex(button => button.getAttribute("aria-pressed") === "true");
 
+function stopDrawing() {
+  for (const animation of figure.getAnimations({ subtree: true })) animation.cancel();
+}
+
+reduced.addEventListener("change", stopDrawing);
+
 function show(index: number, animate = false) {
-  figure.classList.toggle("draw", animate);
+  stopDrawing();
   choices.forEach((button, i) => {
     button.setAttribute("aria-pressed", String(selected === i));
     marks[i].classList.toggle("lit", index === i);
@@ -24,6 +31,13 @@ function show(index: number, animate = false) {
   });
   traceId.textContent = traces[index].dataset.trace!;
   number.textContent = String(index + 1);
+  if (animate && !reduced.matches) {
+    traces[index].querySelectorAll(".threads path").forEach((path, i) => {
+      path.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
+        duration: 480, delay: i * 13, easing: "ease-out", fill: "backwards",
+      });
+    });
+  }
 }
 
 function choose(index: number) {
@@ -72,7 +86,6 @@ sources.forEach((source, i) => {
   source.addEventListener("click", () => {
     setSource(i);
     show(selected, true);
-    traces[selected].getAnimations({ subtree: true }).forEach(animation => animation.currentTime = 0);
   });
 });
 setSource(0);

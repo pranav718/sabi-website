@@ -58,6 +58,7 @@ for (const block of document.querySelectorAll(".commands")) {
   });
 }
 
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const tools = document.querySelector<HTMLElement>(".comparison-tools");
 if (tools) {
   const toggle = tools.querySelector("button")!;
@@ -65,13 +66,17 @@ if (tools) {
   const overlap = document.querySelector<HTMLElement>(".overlap")!;
   const baseline = document.querySelector<HTMLElement>(".request .call")!;
   const [summary, equation] = document.querySelectorAll<HTMLElement>(".bracket span");
+  function stopOverlay() {
+    for (const animation of overlap.getAnimations()) animation.cancel();
+  }
+  reduced.addEventListener("change", stopOverlay);
   toggle.addEventListener("click", () => {
     const enabled = overlap.hidden;
     toggle.setAttribute("aria-pressed", String(enabled));
     summary.hidden = enabled;
     annotation.hidden = equation.hidden = overlap.hidden = !enabled;
-    for (const animation of overlap.getAnimations()) animation.cancel();
-    if (enabled && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    stopOverlay();
+    if (enabled && !reduced.matches) {
       const delta = baseline.getBoundingClientRect().top - overlap.getBoundingClientRect().top;
       overlap.animate([{ transform: `translateY(${delta}px)` }, { transform: "none" }], {
         duration: 340, easing: "ease-out",
@@ -89,7 +94,6 @@ if (playback && timing) {
   const clock = playback.querySelector("span")!;
   const requests = document.querySelectorAll<HTMLElement>(".request");
   const intervals = document.querySelectorAll<HTMLElement>(".call");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const duration = Number(slider.max);
   const slowdown = 32;
   let frame: number | null = null;
