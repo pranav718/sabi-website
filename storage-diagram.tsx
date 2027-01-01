@@ -8,7 +8,7 @@ const stages = [
       <>
         <rect x="8" y="26" width="144" height="18" />
         {sample.checkout.calls.map((call, i) => (
-          <rect key={call.id} x={16 + i * 11} y="56" width="9" height="20" fill={i ? "var(--rust)" : undefined} />
+          <rect key={call.id} x={16 + i * 11} y="56" width="9" height="20" fill={i ? "var(--color-rust)" : undefined} />
         ))}
         <path d="M16 98h63v6H16zM16 112h104v6H16zM16 126h84v6H16z" />
       </>
@@ -35,7 +35,7 @@ const stages = [
       <>
         <path d="M10 10h20v140H10zM36 10h40v140H36zM82 10h27v140H82zM115 10h35v140h-35z" />
         <path d="M10 35h20m-20 36h20m-20 46h20M36 73h40m-40 47h40M82 94h27M115 38h35m-35 64h35m-35 29h35"
-          stroke="var(--paper)" strokeWidth="5" />
+          stroke="var(--color-paper)" strokeWidth="5" />
       </>
     ),
   },
@@ -59,16 +59,16 @@ function WriteLayers() {
           <path d="M0 5 5 0" stroke="currentColor" strokeWidth="1.4" />
         </pattern>
       </defs>
-      <path d="M24 52v300M62 52v400m320-400v400" stroke="var(--rule)" strokeDasharray="3 4" />
-      <path d="M24 352v100" stroke="var(--rust)" strokeDasharray="3 5" />
+      <path d="M24 52v300M62 52v400m320-400v400" stroke="var(--color-rule)" strokeDasharray="3 4" />
+      <path d="M24 352v100" stroke="var(--color-rust)" strokeDasharray="3 5" />
       {stages.map(({ title, drawing }, i) => (
         <g key={title} className="layer" transform={`translate(0 ${52 + i * 100})`}>
           <rect x="12" y="-45" width="438" height="100" fill="transparent" />
           <path d="M24 0h38m320 0h36" stroke="currentColor" />
-          <circle cx="24" r="4" fill="var(--paper)" stroke="currentColor" strokeWidth="2" />
+          <circle cx="24" r="4" fill="var(--color-paper)" stroke="currentColor" strokeWidth="2" />
           <text x="428" y="5" fill="currentColor">0{i + 1}</text>
           <g stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-            <path fill="var(--paper)" d="M62 0 222-40 382 0v10L222 50 62 10Z" />
+            <path fill="var(--color-paper)" d="M62 0 222-40 382 0v10L222 50 62 10Z" />
             <path fill="url(#hatch)" d="M62 0 222 40v10L62 10Z" />
             <path fill="currentColor" d="M222 40 382 0v10L222 50Z" />
           </g>

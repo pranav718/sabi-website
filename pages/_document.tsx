@@ -6,7 +6,7 @@ export default function Document() {
       <Head>
         <link rel="icon" href="/icon.svg" />
       </Head>
-      <body>
+      <body className="mx-auto w-[min(89%,1120px)] text-lg max-md:w-[calc(100%-40px)] max-xs:w-[calc(100%-32px)]">
         <Main />
         <NextScript />
         <script defer src="/demo.js" />
