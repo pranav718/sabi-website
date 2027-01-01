@@ -13,7 +13,9 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000). Stop the development server before building the export.
 
-Next.js renders the pages from TypeScript. Both `npm run dev` and `npm run build` compile the interactive scripts in [browser](browser) to JavaScript in `public/`. When editing those scripts, run `npm run browser -- --watch` in a second terminal and reload the page after saving.
+Next.js renders the pages from TypeScript. Tailwind CSS handles layout, typography and responsive styles. [site.css](site.css) defines the theme, shared styles and animations.
+
+Both `npm run dev` and `npm run build` compile the interactive scripts in [browser](browser) to JavaScript in `public/`. When editing those scripts, run `npm run browser -- --watch` in a second terminal and reload the page after saving.
 
 ## Build and host
 

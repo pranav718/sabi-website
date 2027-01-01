@@ -87,127 +87,54 @@
   .action { @apply flex w-fit items-center justify-between px-4 py-2.5 text-base active:shadow-[inset_0_1px_#0002]; }
 }
 
-.comparison { border-color: var(--color-ink); }
-.comparison figcaption { gap: 12px; padding: 14px 0; }
-.comparison figcaption div { display: flex; align-items: baseline; gap: 20px; }
-.comparison .action { margin: 0; flex-shrink: 0; gap: 14px; }
-.timeline {
-  --labels: 148px;
-  --end: 98px;
-  display: grid;
-  grid-template-columns: var(--labels) 1fr var(--end);
-  padding: 6px 0 26px;
-}
-.ticks, .bracket { grid-column: 2; }
-.ticks { display: flex; justify-content: space-between; color: var(--color-muted); font-size: 14px; }
-.timeline .ticks {
-  padding-bottom: 14px;
-  background: repeating-linear-gradient(to right, var(--color-rule) 0 1px, transparent 1px 100%) left bottom / 3.125% 6px repeat-x;
-}
-.timeline .ticks span::after { content: ""; position: absolute; margin-top: 25px; height: 10px; border-left: 1px solid; }
-.ticks span { width: 0; display: flex; justify-content: center; white-space: nowrap; }
-.request {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: center;
-  padding-block: 18px;
-  position: relative;
-}
-.request::before {
-  content: "";
-  position: absolute;
-  inset: 0 var(--end) 0 var(--labels);
-  border-right: 1px solid var(--color-rule);
-  background: linear-gradient(to right, var(--color-rule) 1px, transparent 1px) 0 0 / 25% 100%;
-}
-.label span { display: block; font-size: 16px; color: var(--color-muted); }
-.label b { position: absolute; top: 50%; right: 0; transform: translateY(-50%); font-size: 22px; }
-.plot { position: relative; height: 52px; }
-.root { height: 15px; background: var(--color-track); }
-.call {
-  position: absolute;
-  bottom: 0;
-  height: 32px;
-  background: var(--color-teal);
-  border-right: 2px solid var(--color-paper);
-  color: var(--color-paper);
-  font-size: 14px;
-  font-weight: 550;
-  display: grid;
-  place-items: center;
-}
-.call + .call { background: var(--color-rust); }
-.call input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.call:has(input:hover), .call:has(:checked) { background: var(--color-ink); }
-.call:has(:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 1px; z-index: 1; }
-.comparison summary { display: flex; align-items: center; }
-.comparison summary span { margin-left: auto; color: var(--color-muted); font-size: 16px; font-weight: 400; }
-.bracket {
-  text-align: center;
-  font-weight: 550;
-  color: var(--color-rust);
-  line-height: 1.4;
-  margin-top: -11px;
-}
-.bracket::before { content: ""; display: block; height: 10px; border: 1px solid; border-top: 0; margin-bottom: 8px; }
-details { border-top: 1px solid var(--color-rule); }
-summary { cursor: pointer; padding: 18px 0; font-weight: 500; list-style: none; }
-summary::-webkit-details-marker { display: none; }
-summary::before { content: "+"; display: inline-block; width: 30px; font-size: 22px; }
-details[open] summary::before { content: "−"; }
-details p { margin: 0 0 20px; }
-table { width: 100%; border-collapse: collapse; text-align: left; margin-bottom: 24px; }
-td, th { padding: 0 8px; border-bottom: 1px solid var(--color-rule); }
-thead th { padding-block: 10px; color: var(--color-muted); font-size: 15px; }
-th button:disabled { cursor: text; color: inherit; }
-th button { min-height: 46px; padding: 0; text-align: left; width: 100%; }
-th button:enabled { color: var(--color-teal); text-decoration: underline; text-underline-offset: 4px; }
-tr:has([aria-pressed="true"]) { background: var(--color-selected); }
-tr:has([aria-pressed="true"]) th { box-shadow: inset 3px 0 var(--color-teal); }
-tr:has([aria-pressed="true"]) button { text-decoration: none; }
-
-@media (max-height: 760px) and (min-width: 801px) {
-  .comparison figcaption { padding-block: 10px; }
-  .comparison summary { padding-block: 12px; }
-  .request { padding-block: 16px; }
-  .timeline { padding-block: 0 18px; }
+@layer base {
+  details { @apply border-t border-rule; }
+  summary { @apply list-none py-4.5 font-medium max-sm:text-base; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+"; @apply inline-block w-7.5 text-[22px] max-sm:w-[23px]; }
+  details[open] summary::before { content: "−"; }
+  details p { @apply mb-5; }
 }
 
-@media (max-width: 800px) {
-  .timeline { --labels: 0px; --end: 0px; padding-top: 0; }
-  .request { grid-template-columns: 1fr; gap: 9px; padding-block: 13px; }
-  .label { display: flex; align-items: baseline; gap: 10px; font-size: 16px; }
-  .label b { position: static; transform: none; margin-left: auto; font-size: 18px; }
-  .ticks, .request::before { display: none; }
-  .plot { height: 41px; }
-  .root { height: 10px; }
-  .call { height: 27px; font-size: 12px; border-right-width: 1px; }
-  .comparison figcaption { flex-direction: row; align-items: center; }
-  .comparison figcaption div { display: grid; gap: 2px; }
-  .comparison figcaption code { font-size: 16px; }
-  .comparison .action { font-size: 15px; padding-inline: 12px; gap: 8px; }
-  .bracket { font-size: 16px; margin-top: 0; }
-  table { font-size: 16px; }
-}
+@layer components {
+  .ticks { @apply col-start-2 flex justify-between text-sm text-muted; }
+  .ticks span { @apply flex w-0 justify-center whitespace-nowrap; }
+  .timeline { --labels: 148px; --end: 98px; }
+  .timeline .ticks {
+    background: repeating-linear-gradient(to right, var(--color-rule) 0 1px, transparent 1px 100%) left bottom / 3.125% 6px repeat-x;
+  }
+  .timeline .ticks span::after { content: ""; @apply absolute mt-[25px] h-2.5 border-l; }
+  .request::before {
+    content: "";
+    inset: 0 var(--end) 0 var(--labels);
+    @apply absolute border-r border-rule max-md:hidden;
+  }
+  .request::before, .bench-track {
+    background: linear-gradient(to right, var(--color-rule) 1px, transparent 1px) 0 0 / 25% 100%;
+  }
+  @media (width < 801px) {
+    .timeline { --labels: 0px; --end: 0px; }
+  }
+  .call {
+    @apply absolute bottom-0 grid h-8 place-items-center border-r-2 border-paper bg-teal text-sm font-book text-paper;
+    @apply max-md:h-[27px] max-md:border-r max-md:text-[12px];
+  }
+  .call + .call, .call.slow { @apply bg-rust; }
+  .call:has(input:hover), .call:has(:checked) { @apply bg-ink; }
+  .call:has(:focus-visible) { @apply z-1 outline-3 outline-offset-1 outline-focus; }
+  .call.active:not(:has(:focus-visible)) { @apply outline-2 outline-offset-1 outline-ink; }
 
-@media (max-width: 600px) {
-  .timeline { padding-bottom: 20px; }
-  .comparison figcaption { font-size: 14px; }
-  .comparison .action { padding-inline: 10px; }
-  .comparison figcaption div span { text-wrap: balance; }
-  table, tbody { display: block; }
-  thead { position: absolute; clip-path: inset(50%); }
-  tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--color-rule); padding: 0 4px 10px; }
-  td, th { border: none; padding: 0 4px; }
-  th, td:last-child { grid-column: 1 / -1; }
-  td:nth-child(2)::before { content: "Start "; }
-  td:nth-child(3)::before { content: "Duration "; }
-  td:last-child::before { content: "Span ID "; }
-  .comparison summary { display: grid; grid-template-columns: auto 1fr; padding-block: 12px; }
-  .comparison summary span { grid-column: 2; margin: 0; font-size: 15px; }
-  summary { font-size: 16px; }
-  summary::before { width: 23px; }
+  .comparison tr { @apply max-sm:grid max-sm:grid-cols-2 max-sm:border-b max-sm:border-rule max-sm:px-1 max-sm:pb-2.5; }
+  .comparison :is(td, th) { @apply border-b border-rule px-2 max-sm:border-0 max-sm:px-1; }
+  .comparison thead th { @apply py-2.5 text-caption text-muted; }
+  .comparison tr:has([aria-pressed="true"]) { @apply bg-selected; }
+  .comparison tr:has([aria-pressed="true"]) th { box-shadow: inset 3px 0 var(--color-teal); }
+  @media (width < 601px) {
+    .comparison th, .comparison td:last-child { @apply col-span-full; }
+    .comparison td:nth-child(2)::before { content: "Start "; }
+    .comparison td:nth-child(3)::before { content: "Duration "; }
+    .comparison td:last-child::before { content: "Span ID "; }
+  }
 }
 
 @layer components {
@@ -224,7 +151,8 @@ tr:has([aria-pressed="true"]) button { text-decoration: none; }
   .guide code { @apply wrap-anywhere; }
   .guide kbd { @apply border border-b-2 border-rule px-[5px] py-px text-[.85em]; }
   .guide details { @apply mt-6; }
-  .guide summary { @apply flex items-baseline before:shrink-0; }
+  .guide summary { @apply flex items-baseline; }
+  .guide summary::before { @apply shrink-0; }
   .commands div:has([role="status"]:not(:empty)) > span:first-child { @apply hidden; }
 }
 
@@ -266,9 +194,6 @@ tr:has([aria-pressed="true"]) button { text-decoration: none; }
   .flush, .legend b:last-child::before {
     background: repeating-linear-gradient(120deg, var(--color-rust) 0 4px, #e4aa97 4px 6px);
   }
-  .bench-track {
-    background: linear-gradient(to right, var(--color-rule) 1px, transparent 1px) 0 0 / 25% 100%;
-  }
 }
 
 @layer components {
@@ -281,86 +206,32 @@ tr:has([aria-pressed="true"]) button { text-decoration: none; }
   .cases a[aria-current]::before { @apply text-rust; }
 }
 
-.call.slow { background: var(--color-rust); }
-.retry {
-  position: absolute;
-  bottom: 0;
-  height: 100%;
-  width: 2px;
-  transform: translateX(-50%);
-  background: var(--color-ink);
-  box-shadow: 0 0 0 1px var(--color-paper);
-}
 .retry::before {
-  box-sizing: content-box;
   content: "";
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  background: var(--color-ink);
-  border: 2px solid var(--color-paper);
+  @apply absolute box-content size-2.5 border-2 border-paper bg-ink;
   transform: translate(-6px, -5px) rotate(45deg);
 }
-.playback:not([hidden]) {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: center;
-  min-height: 44px;
-}
-.playback button { width: fit-content; min-height: 44px; padding: 0 8px 0 0; font-size: 16px; font-weight: 550; }
 .playback button::before {
   content: "";
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  background: currentColor;
+  @apply mr-2.5 inline-block size-3 bg-current;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
-  margin-right: 10px;
 }
 .playback button.playing::before {
   clip-path: none;
   background: linear-gradient(to right, currentColor 35%, transparent 35% 65%, currentColor 65%);
 }
 .playback input {
-  grid-column: 2;
-  width: calc(100% + 16px);
-  min-width: 0;
-  height: 44px;
-  margin: 0 -8px;
-  cursor: pointer;
-  appearance: none;
   background: linear-gradient(var(--color-muted), var(--color-muted)) center / calc(100% - 16px) 1px no-repeat;
-  accent-color: var(--color-teal);
 }
-.playback input::-webkit-slider-thumb {
-  appearance: none;
-  width: 16px;
-  height: 16px;
-  background: var(--color-teal);
-  border-radius: 50%;
-}
-.playback input::-moz-range-thumb { background: var(--color-teal); border: 0; }
-.playback span { text-align: right; font-size: 16px; font-weight: 500; color: var(--color-teal); }
+.playback input::-webkit-slider-thumb { @apply size-4 appearance-none rounded-full bg-teal; }
+.playback input::-moz-range-thumb { @apply border-0 bg-teal; }
 .running .plot::after {
   content: "";
-  position: absolute;
-  left: var(--elapsed);
-  top: -9px;
-  width: 12px;
-  height: 8px;
-  transform: translateX(-50%);
-  background: var(--color-ink);
+  @apply absolute -top-[9px] left-(--elapsed) h-2 w-3 -translate-x-1/2 bg-ink;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
-.call.active:not(:has(:focus-visible)) { outline: 2px solid var(--color-ink); outline-offset: 1px; }
 .running .root { background: linear-gradient(to right, var(--color-teal) var(--progress), var(--color-track) var(--progress)); }
-@media (max-width: 800px) {
-  .playback:not([hidden]) { grid-template-columns: 90px 1fr 70px; }
-  .playback:has(button[hidden]) { grid-template-columns: 0 1fr 70px; }
-}
 @media (forced-colors: active) {
-  .playback input { appearance: auto; }
   .root, .call, .retry { border: 1px solid CanvasText; }
   .call:has(:checked) { outline: 2px solid Highlight; }
 }
