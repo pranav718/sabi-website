@@ -58,6 +58,7 @@ if (playback) {
   const slowdown = 32;
   let frame;
   let start;
+  let preview;
 
   function seek(ms) {
     slider.value = ms;
@@ -72,7 +73,7 @@ if (playback) {
     for (const interval of intervals) {
       interval.classList.toggle("active", ms >= interval.dataset.start && ms < interval.dataset.end);
     }
-    if (!frame) button.textContent = ms === duration ? "Replay" : "Play";
+    if (!frame && !preview) button.textContent = ms === duration ? "Replay" : "Play";
   }
 
   function pause() {
@@ -89,23 +90,57 @@ if (playback) {
     else frame = requestAnimationFrame(tick);
   }
 
-  button.addEventListener("click", () => {
-    if (frame) return pause();
+  function play() {
     if (slider.valueAsNumber === duration) seek(0);
     start = performance.now() - slider.valueAsNumber * slowdown;
     button.textContent = "Pause";
     button.classList.add("playing");
     frame = requestAnimationFrame(tick);
-  });
+  }
+
+  function endPreview() {
+    if (!preview) return;
+    const { position, playing } = preview;
+    preview = null;
+    seek(position);
+    if (playing) play();
+    timing.textContent = document.querySelector('input[name="query"]:checked')?.getAttribute("aria-label") ?? overview;
+  }
+
+  for (const plot of document.querySelectorAll(".plot")) {
+    plot.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse" || event.buttons) return;
+      if (!preview) {
+        preview = { position: slider.valueAsNumber, playing: Boolean(frame) };
+        cancelAnimationFrame(frame);
+        frame = null;
+      }
+      const { left, width } = plot.getBoundingClientRect();
+      const ms = Math.floor((event.clientX - left) * duration / width);
+      if (ms !== slider.valueAsNumber) seek(ms);
+      const call = plot.querySelector(".call.active");
+      let text = overview;
+      if (call && !event.target.closest(".retry")) {
+        text = call.querySelector("input")?.getAttribute("aria-label")
+          ?? `SELECT order · ${call.dataset.start} to ${call.dataset.end} ms`;
+      }
+      if (timing.textContent !== text) timing.textContent = text;
+    });
+    plot.addEventListener("pointerleave", endPreview);
+  }
+  window.addEventListener("blur", endPreview);
+  document.addEventListener("keydown", endPreview);
 
   function updateMotion() {
+    endPreview();
     pause();
     button.hidden = reduced.matches;
   }
 
+  button.addEventListener("click", () => frame ? pause() : play());
   slider.addEventListener("input", pause);
   reduced.addEventListener("change", updateMotion);
-  document.addEventListener("visibilitychange", pause);
+  document.addEventListener("visibilitychange", updateMotion);
   updateMotion();
   playback.hidden = false;
 }
